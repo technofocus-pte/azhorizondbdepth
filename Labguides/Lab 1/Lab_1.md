@@ -28,11 +28,13 @@ Azure HorizonDB is a fully managed, PostgreSQL-compatible database service on Az
 | Concept | What it means in this lab |
 | --- | --- |
 | **Cluster** | The Azure HorizonDB resource that you create and manage is called a cluster. A cluster is the unit that you connect to, secure, back up, and restore. |
-| **Primary endpoint** | The host name your client uses to reach the cluster. |
-| **Compute (vCores)** | The processing capacity of the cluster. |
-| **High availability** | An optional standby that takes over if the primary fails. |
+| **Read-write endpoint** | Each cluster has exactly one read-write endpoint. It always connects to the writer node in the read-write pool. After a failover, it automatically connects to the new writer node, so your application can reconnect without changing its connection string. |
+| **Read-only endpoint** | Load balances connections across the reader nodes in its pool. |
+| **Compute** | Servers called nodes run PostgreSQL and process your queries. Nodes are organized into groups called compute pools. Your applications connect to endpoints, which route each connection to the right node. |
+| **Writer node** | Processes all writes. It can also process reads. |
+| **Reader node** | Processes reads. If the writer node fails, a reader node in the read-write pool takes over. |
+| **High availability** | How the pool protects against failures. High availability requires at least two nodes. With zone-redundant high availability, the pool's nodes are placed in at least two availability zones, which protects against an availability zone outage. |
 | **Networking** | Public access with firewall rules controls which clients can connect. |
-| **Management plane vs. data plane** | The management plane covers Azure operations such as create, configure, lock, and delete. The data plane covers SQL operations on your data. A resource lock acts on the management plane only. |
 
 ## Exercise 1: Deploy an Azure HorizonDB cluster
 
@@ -56,11 +58,11 @@ Northstar developers cannot start building until a managed PostgreSQL environmen
 
 3. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image4.png)
+    ![](./media/img11.png)
 
 4. Select **Create**.
 
-    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image5.png)
+    ![](./media/img22.png)
 
 
 ### Task 2: Configure the cluster
@@ -81,10 +83,15 @@ Northstar developers cannot start building until a managed PostgreSQL environmen
     | Admin password | +++Password@123!+++ |
     
     Select **Next**.
+    **Note:** Keep the remaining settings at their defaults.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image6.png)
+    ![](./media/img33.png)
     
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image7.png)
+    ![](./media/img44.png)
+
+    ![](./media/img55.png)
+
+    ![](./media/img66.png)
 
 ### Task 3: Configure networking
 
@@ -92,42 +99,36 @@ Your psql client must be allowed to reach the cluster. You do this on the **Netw
 
 1. Confirm that the connectivity method is **Public access**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image8.png)
+   ![](./media/img110.png)
 
 2. Under **Firewall rules**, select **Allow public access from any Azure service within Azure to this cluster**.
 
-    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image9.png)
+   ![](./media/img77.png)
 
 3. Select **Add current client IP address** to add your current public IP address to the firewall rules.
 
-    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image10.png)
-
-    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image11.png)
+    ![](./media/img88.png)
 
 
 ### Task 4: Deploy the cluster and copy the endpoint
 
 1. Select **Review + create**, review the summary, and then select **Create**.
 
-    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image12.png)
+    ![](./media/img99.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image13.png)
+    ![](./media/img111.png)
 
 2. Wait for the deployment to finish. This takes about 10 to 15 minutes.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image14.png)
+    ![](./media/img112.png)
 
-3. When the deployment completes, select **Go to resource group**.
+3. When the deployment completes, select **Go to resource**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image15.png)
+    ![](./media/img113.png)
 
-4. Select the new HorizonDB cluster.
+4. On the **Overview** page, copy the **Read-Write endpoint** and paste it into Notepad. You use it in Exercise 3.
 
-    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image16.png)
-
-5. On the **Overview** page, copy the **Primary endpoint** and paste it into Notepad. You use it in Exercise 3.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image17.png)
+    ![](./media/img114.png)
 
     The cluster appears in **@lab.CloudResourceGroup(HorizonDB-RG).Name**, its status shows as available, and you have saved the primary endpoint. The database infrastructure is ready.
 
@@ -140,11 +141,11 @@ Deleting a database resource by mistake can disrupt applications and take hours 
 
 1. On the cluster page, under **Settings** in the left navigation menu, select **Locks**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image18.png)
+    ![](./media/img115.png)
 
 2. Select **Add**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image19.png)
+    ![](./media/img116.png)
 
 3. Enter the following values:
 
@@ -154,13 +155,13 @@ Deleting a database resource by mistake can disrupt applications and take hours 
     | Lock type | Delete |
     | Notes | `Protect the Northstar HorizonDB cluster from accidental deletion during development.` |
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image20.png)
+    ![](./media/img117.png)
 
 4. Select **OK**.
 
 5. Confirm that **northstar-hdb-delete-lock** appears in the list of locks.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image21.png)
+    ![](./media/img118.png)
 
     The lock is listed with the type **Delete**.
 
@@ -171,15 +172,15 @@ With the cluster deployed and protected, you now connect to it as a client would
 
 1. In the Azure portal toolbar, select **Cloud Shell**, and then select **Bash**.
 
-    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image22.png)
+    ![](./media/img119.png)
 
 2. If prompted, select **No storage account required**, choose your subscription, and then select **Apply**. Wait for Cloud Shell to initialize.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image23.png)
+    ![](./media/img120.png)
 
-3. Run the following command to connect. Replace <horizon-endpoint> with the primary endpoint you saved in Notepad.
+3. Run the following command to connect. Replace <Read-Write-endpoint> with the Read-Write endpoint you saved in Notepad in the previous steps.
 
-    `psql "host=<horizon-endpoint> port=5432 dbname=postgres user=NorthstarAdmin sslmode=require"`
+    `psql "host=<Read-Write-endpoint> port=5432 dbname=postgres user=NorthstarAdmin sslmode=require"`
 
     For example:
 
@@ -433,7 +434,7 @@ Now practice removing a record. You delete the second sample request and then co
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image49.png)
 
 
-## Lab summary
+## Summary
 
 In this lab, you deployed an Azure HorizonDB cluster running PostgreSQL 17 in Central US, protected it with a Delete resource lock, and connected to it by using psql. You then created the northstar_ops database with related equipment and service_requests tables, and used insert, select, join, update, and delete statements to manage the data.
 
