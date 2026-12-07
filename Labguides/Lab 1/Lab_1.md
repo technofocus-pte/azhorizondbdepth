@@ -27,7 +27,7 @@ Azure HorizonDB is a fully managed, PostgreSQL-compatible database service on Az
 
 | Concept | What it means in this lab |
 | --- | --- |
-| **Cluster** | The top-level Azure resource you deploy. It has a name, a region, a PostgreSQL version, and a primary endpoint that clients connect to. |
+| **Cluster** | The Azure HorizonDB resource that you create and manage is called a cluster. A cluster is the unit that you connect to, secure, back up, and restore. |
 | **Primary endpoint** | The host name your client uses to reach the cluster. |
 | **Compute (vCores)** | The processing capacity of the cluster. |
 | **High availability** | An optional standby that takes over if the primary fails. |
