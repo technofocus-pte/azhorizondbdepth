@@ -114,23 +114,23 @@ Your psql client must be allowed to reach the cluster. You do this on the **Netw
 
 1. Select **Review + create**, review the summary, and then select **Create**.
 
-    ![](./media/img99.png)
+   ![](./media/img111.png)
+   
+   ![](./media/img99.png)
 
-    ![](./media/img111.png)
-
-2. Wait for the deployment to finish. This takes about 10 to 15 minutes.
+3. Wait for the deployment to finish. This takes about 10 to 15 minutes.
 
     ![](./media/img112.png)
 
-3. When the deployment completes, select **Go to resource**.
+4. When the deployment completes, select **Go to resource**.
 
     ![](./media/img113.png)
 
-4. On the **Overview** page, copy the **Read-Write endpoint** and paste it into Notepad. You use it in Exercise 3.
+5. On the **Overview** page, copy the **Read-Write endpoint** and paste it into Notepad. You use it in Exercise 3.
 
     ![](./media/img114.png)
 
-    The cluster appears in **@lab.CloudResourceGroup(HorizonDB-RG).Name**, its status shows as available, and you have saved the primary endpoint. The database infrastructure is ready.
+    The cluster appears in **@lab.CloudResourceGroup(HorizonDB-RG).Name**, its status shows as available, and you have saved the Read-Write endpoint. The database infrastructure is ready.
 
 
 ## Exercise 2: Protect the cluster against accidental deletion
@@ -436,6 +436,6 @@ Now practice removing a record. You delete the second sample request and then co
 
 ## Summary
 
-In this lab, you deployed an Azure HorizonDB cluster running PostgreSQL 17 in Central US, protected it with a Delete resource lock, and connected to it by using psql. You then created the northstar_ops database with related equipment and service_requests tables, and used insert, select, join, update, and delete statements to manage the data.
+In this lab, you deployed an Azure HorizonDB cluster running PostgreSQL 17, protected it with a Delete resource lock, and connected to it by using psql. You then created the northstar_ops database with related equipment and service_requests tables, and used insert, select, join, update, and delete statements to manage the data.
 
 These skills are the foundation for the labs that follow, which cover AI-powered search, vector retrieval, agentic applications, performance optimization, security, and business continuity.
