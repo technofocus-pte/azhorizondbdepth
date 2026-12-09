@@ -427,7 +427,7 @@ Some problems need more CPU or memory per node, such as large joins or high conn
 
 ### Task 1: Change the vCores
 
-1. In the portal, open your cluster, select **defaultpool**, and then select **Configure**. Note the current vCores (2).
+1. In the portal, open your cluster, select Setting->Compute->**defaultpool**, and then select **Configure**. Note the current vCores (2).
 
    ![Screenshot](media/image48.png)
 
