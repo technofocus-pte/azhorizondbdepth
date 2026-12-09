@@ -347,7 +347,7 @@ The fleet report needs all the data, so tuning can't remove its cost. Instead, y
 
 In this task, you add a reader node to the compute pool and get the read-only endpoint that routes read traffic to it.
 
-1. In the Azure portal, open your HorizonDB cluster, select **defaultpool**, and then select **Configure**.
+1. In the Azure portal, open your HorizonDB, then select Setting->Compute->**defaultpool**, and select **Configure**.
 
    ![Screenshot](media/image37.png)
 
