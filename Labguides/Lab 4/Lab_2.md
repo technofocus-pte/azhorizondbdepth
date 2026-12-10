@@ -269,7 +269,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
 1. Open Visual Studio code and navigate to PostgreSQL extension.
 
-    >[!Note] If the PostgresSQL extension is not available in the VS code go to extensions->search for PostgresSQL->select install.
+    >[!Note] If the PostgreSQL extension is not available in the VS code go to extensions->search for PostgreSQL->select install.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image47.png)
 
@@ -293,7 +293,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image50.png)
 
-4. After running Test connection successfully select **Save & Connect**.
+4. After running Test connection successfully, select **Save & Connect**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image51.png)
 
@@ -318,13 +318,13 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image55.png)
 
-2. Enter database name as `finsecure_lab` and select **Save & Connect.** After few mins refresh the cluster.
+2. Enter database name as `finsecure_lab` and select **Save & Connect.** After few mins, refresh the cluster.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image56.png)
 
     >[!Knowledge] Extensions and the model registry are per database, so all remaining statements must run in finsecure_lab.
 
-3. Open a new SQL query window and run the following command to verify the current database.:
+3. Open a new SQL query window and run the following command to verify the current database:
 
     ```sql
     SELECT
