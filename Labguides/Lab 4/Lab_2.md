@@ -82,7 +82,7 @@ In this exercise, you will deploy an Azure HorizonDB cluster, configure a custom
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image11.png)
 
-8. Select **Create.**
+8. Select **Create**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image12.png)
 
@@ -124,7 +124,7 @@ HorizonDB rejects *CREATE EXTENSION* unless the extension is listed in the azure
     | PostgreSQL version     | 17                |
     | Parameter group (base) | PostgreSQL 17             |
 
-    Select **Next.**
+    Select **Next**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image19.png)
 
@@ -260,10 +260,7 @@ In this task you deploy the models and record their details.
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image46.png)
 
     >[!Knowledge] Optional: Choose an alias for each model. This lab uses **my-embedding** for the embedding model and **my-gpt** for the chat model.
-    >
-    >In Option B, every AI function call in Exercises 2 and 4 must pass your alias. The lab shows both variants.
-
-
+    
 ## Exercise 1: Prepare the Fraud Intelligence Database
 
 In this exercise, you will connect to your HorizonDB cluster, create a dedicated database, enable the required extensions, and register your Foundry models using custom aliases. You will then create the FinSecure fraud intelligence schema and populate it with synthetic banking transactions and known fraud patterns.
