@@ -51,12 +51,11 @@ In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufa
 
 3. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-04.png)
+    ![](./media/img1.png)
 
 4. Select **Create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-05.png)
-
+    ![](./media/img2.png)
 
 ### Task 2: Configure the cluster
 
@@ -78,65 +77,61 @@ In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufa
 
     Click **Next.**
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-06.png)
+    ![](./media/img3.png)
+   
+    ![](./media/img4.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-07.png)
+    ![](./media/img5.png)
 
+    ![](./media/img6.png)
 
 ### Task 3: Configure networking and create the cluster
 
 1. On the **Networking** tab, make sure the connectivity method is **Public access**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-08.png)
+    ![](./media/img7.png)
 
 2. Under firewall rules, enable **Allow public access from any Azure service within Azure to this cluster**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-09.png)
+    ![](./media/img8.png)
 
 3. Select **Add current client IP address** to add your current public IP address to the firewall rules.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-10.png)
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-11.png)
-
+    ![](./media/img9.png)
+    
 4. Select **Review + create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-12.png)
+    ![](./media/img10.png)
 
 5. Select **Create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-13.png)
-
+    ![](./media/img11.png)
+   
 6. Wait for 10-15 mins to complete the deployment.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-14.png)
+    ![](./media/img12.png)
+   
+7. Click **Go to resource**.
 
-7. Click **Go to resource group**.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-15.png)
-
-8. Select the newly created **HorizonDB cluster**.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-16.png)
-
+    ![](./media/img13.png)
 
 ### Task 4: Connect to the cluster
 
-1. In the overview, copy the Primary endpoint and save it in Notepad. You will use it to connect to the cluster.
+1. In the overview, copy the Read-Write endpoint and save it in Notepad. You will use it to connect to the cluster.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-17.png)
-
-2. Open **Cloud Shell** from the Azure portal toolbar. Select **Bash**.
+    ![](./media/img14.png)
+   
+3. Open **Cloud Shell** from the Azure portal toolbar. Select **Bash**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-18.png)
 
-3. Select **No storage account required**, select your subscription, and then select **Apply**. Wait for Azure Cloud Shell to initialize.
+4. Select **No storage account required**, select your subscription, and then select **Apply**. Wait for Azure Cloud Shell to initialize.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-19.png)
 
-4. Run the following command to connect to HorizonDB. Replace `<horizon-endpoint>` with your cluster's primary endpoint
+5. Run the following command to connect to HorizonDB. Replace `<Read-Write-endpoint>` with your cluster's Read-Write endpoint
 
-    `psql "host=<horizon-endpoint> port=5432 dbname=postgres user=AdminHorizon sslmode=require"`
+    `psql "host=<Read-Write endpoint> port=5432 dbname=postgres user=AdminHorizon sslmode=require"`
 
     Example:
 
@@ -144,11 +139,11 @@ In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufa
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-20.png)
 
-5. Enter the password: Password@123!
+6. Enter the password: Password@123!
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-21.png)
 
-6. Verify that the connection succeeds and the psql prompt appears.
+7. Verify that the connection succeeds and the psql prompt appears.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-22.png)
 
@@ -293,7 +288,7 @@ Create a table for production telemetry collected from PLCs, including sensor re
 
 5. Run the following command to load the sample data into the schedpro database on Azure HorizonDB:
 
-    `psql "host=<horizon-primary-endpoint> port=5432 dbname=schedpro user=AdminHorizon sslmode=require" -v ON_ERROR_STOP=1 -f ~/seed.sql`
+    `psql "host=<Read-Write endpoint> port=5432 dbname=schedpro user=AdminHorizon sslmode=require" -v ON_ERROR_STOP=1 -f ~/seed.sql`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-35.png)
 
@@ -307,7 +302,7 @@ Create a table for production telemetry collected from PLCs, including sensor re
 
 8. Connect to the schedpro database by running the following command:
 
-    `psql "host=<horizon-primary-endpoint> port=5432 dbname=schedpro user=AdminHorizon sslmode=require"`
+    `psql "host=<Read-Write endpoint> port=5432 dbname=schedpro user=AdminHorizon sslmode=require"`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-38.png)
 
@@ -374,28 +369,42 @@ Run representative MES queries to review work-order progress and identify recent
 
 ## Exercise 3: Route reporting queries to the read-only endpoint
 
-During shift changes, production reports can add database workload while PLC gateways continue recording production events. SchedPro needs to run reporting queries through its read-only endpoint to separate reporting activity from production writes.
+During shift changes, production reports can add database workload while PLC gateways continue recording production events. SchedPro needs to separate reporting queries from production writes to maintain responsive manufacturing operations.
 
-In this exercise, you'll inspect the cluster's replica configuration, run a production report against the read-only endpoint, and verify that write operations are rejected there but succeed through the primary endpoint.
+Azure HorizonDB supports read scaling through dedicated reader nodes. The read/write endpoint routes connections to the writer node, while the read-only endpoint distributes connections across available reader nodes.
 
-### Task 1: Inspect the replicas
+In this exercise, you'll inspect the cluster's node configuration, identify the connection endpoints, run production reports through the read-only endpoint, and verify that write operations are handled through the writer endpoint.
 
-Review the cluster's replica configuration to identify the endpoints used for production writes and reporting queries.
+### Task 1: Inspect the writer and reader nodes
 
-1. In the Azure portal, open your HorizonDB cluster.
+Review the cluster's compute configuration and identify the endpoints used for production writes and reporting queries.
 
-2. Navigate to **Settings** > **Replicas**, to find the replica configuration.
+1. In the Azure portal, open your HorizonDB cluster created in Exercise 1.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-44.png)
+2. Under Settings, select **Compute**.
 
-3. Confirm that you see one **ReadWrite** replica and one **Read** replica.
+    ![](./media/img17.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-45.png)
+3. Select the default pool and review the compute configuration for the default pool and confirm that the cluster has:
 
-4. Locate the read/write and read-only endpoint hostnames. Copy both values in Notepad for use in the following tasks.
+    - One Writer node that handles read and write operations.
+    
+    - At least one Reader node that handles read-only workloads and provides additional high-availability capacity.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-46.png)
+    ![](./media/img15.png)
 
+4. Under **Settings**, select **Connect**. Review the **Connection endpoints** table and identify the following endpoints:
+
+    | Endpoint | Role | Purpose |
+    |---|---|---|
+    | Read/write endpoint | ReadWrite | Routes read and write operations to the writer node. |
+    | Read-only endpoint | Read | Routes read-only operations to the available reader nodes. |
+
+    ![](./media/img16.png)
+   
+5. Copy both endpoint hostnames and save them in Notepad. You will use them in the upcoming task.
+   
+   ![](./media/img18.png)
 
 ### Task 2: Run the production report on the read-only endpoint
 
@@ -462,13 +471,13 @@ Attempt to insert a production event through the read-only endpoint and confirm 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-55.png)
 
 
-### Task 4: Verify that writes succeed on the primary
+### Task 4: Verify that write operations succeed through the writer endpoint
 
-Connect to the primary endpoint and repeat the insert to confirm that the write workload uses the read/write endpoint.
+Connect to the writer node through the read/write endpoint and repeat the INSERT operation.
 
-1. At the Cloud Shell Bash prompt, run the following command, replacing `<primary-endpoint>` with the read/write hostname identified in Task 1:
+1. At the Cloud Shell Bash prompt, run the following command, replacing `<read-write-endpoint>` with the read-write hostname identified in Task 1:
 
-    `psql "host=<primary-endpoint> port=5432 dbname=schedpro user=AdminHorizon sslmode=require"`
+    `psql "host=<read-write-endpoint> port=5432 dbname=schedpro user=AdminHorizon sslmode=require"`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-56.png)
 
@@ -498,42 +507,33 @@ Connect to the primary endpoint and repeat the insert to confirm that the write 
 
 ## Exercise 4: Test HorizonDB Failover and Measure Recovery
 
-In this exercise, you will validate SchedPro Automotive Components GmbH's high-availability requirements by initiating a forced failover on Azure HorizonDB while simulating production writes and dashboard reads.
+In this exercise, you will validate SchedPro Automotive Components GmbH's high-availability requirements by initiating a planned failover in Azure HorizonDB while simulating production writes and dashboard reads.
+
+Azure HorizonDB uses a writer node to handle database writes and reader nodes to serve read-only workloads and provide failover capacity. When you initiate a planned failover, HorizonDB promotes the selected reader node to the writer role and updates the read/write endpoint to route connections to the new writer.
 
 SchedPro's PLC gateways can buffer only 120 seconds of production data. You will monitor database connectivity during failover, measure the approximate interruption to successful writes, and compare the observed recovery time with SchedPro's 120-second target.
 
 You will use two monitoring scripts:
+
 - **PLC gateway monitor:** Inserts a heartbeat event through the read/write endpoint approximately every second.
-- **OEE dashboard monitor:** Checks the reader endpoint approximately every second to observe read availability.
 
+- **OEE dashboard monitor:** Executes a read-only query through the read-only endpoint approximately every second.
 
-You will initiate a forced failover through the Azure portal, observe both monitors, and validate database connectivity and heartbeat records after recovery.
+You will initiate a planned failover through the Azure portal, observe both monitors, and validate database connectivity and heartbeat records after recovery.
 
 ### Task 1: Prepare the monitoring environment
 
-In this task, you will identify the replica endpoints and configure the connection settings used by both monitoring scripts.
+In this task, you will identify the writer and reader nodes and configure the connection settings used by both monitoring scripts.
 
 1. Open the HorizonDB cluster you created in Exercise 1 in the Azure portal.
 
-2. Under Settings, select **High availability**, then select **Manage replicas and failover**.
+2. Under **Settings**, select **Connect**. Copy both endpoint hostnames and save them in Notepad. You will use them in the upcoming task.
+   
+   ![](./media/img21.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-61.png)
+3. Open Azure Cloud Shell and select **Bash**.
 
-3. Identify the replicas and record their current roles:
-
-    - The replica with the **ReadWrite** role is the primary endpoint for production writes.
-    - The replica with the **Read** role is the reporting endpoint.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-62.png)
-
-
-4. Copy both endpoint hostnames. Keep the portal open so you can return to it after the failover.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-63.png)
-
-5. Open Azure Cloud Shell and select **Bash**.
-
-6. Set the connection variables. Replace the endpoint placeholders with the hostnames you copied in step 4.
+4. Set the connection variables. Replace the endpoint placeholders with the hostnames you copied in step 4.
 
     ```
     export PGHOST_RW="<read-write-endpoint>"
@@ -545,7 +545,7 @@ In this task, you will identify the replica endpoints and configure the connecti
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-64.png)
 
-7. Set the password for the current Cloud Shell session:
+5. Set the password for the current Cloud Shell session:
 
     ```
     read -s -p "HorizonDB password: " PGPASSWORD
@@ -559,7 +559,7 @@ In this task, you will identify the replica endpoints and configure the connecti
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-66.png)
 
-8. Verify that the primary endpoint accepts a connection:
+6. Verify that the primary endpoint accepts a connection:
 
     `psql "host=$PGHOST_RW port=$PGPORT dbname=$PGDATABASE user=$PGUSER sslmode=require connect_timeout=5" -c "SELECT current_database(), pg_is_in_recovery();"`
 
@@ -569,7 +569,7 @@ In this task, you will identify the replica endpoints and configure the connecti
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-68.png)
 
-9. Verify that the read-only endpoint accepts a connection:
+7. Verify that the read-only endpoint accepts a connection:
 
     `psql "host=$PGHOST_RO port=$PGPORT dbname=$PGDATABASE user=$PGUSER sslmode=require connect_timeout=5" -c "SELECT current_database(), pg_is_in_recovery();"`
 
@@ -723,17 +723,13 @@ In this task, you will simulate an unplanned database interruption while the PLC
 
 1. Return to the Azure portal and open the HorizonDB cluster you created in Exercise 1.
 
-2. Under **Settings**, select **High availability**, then select **Manage replicas and failover**.
+2. Under **Settings**, select **High availability**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-81.png)
+    ![](./media/img19.png)
 
-3. Review the current replica roles. Identify the replica assigned the **ReadWrite** role and the replica assigned the **Read** role.
+3. Select **Failover**. Again select **Failover** to confirm.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-82.png)
-
-4. Select **Forced failover**.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-83.png)
+    ![](./media/img20.png)
 
 5. Select **Fail over.**
 
@@ -795,52 +791,12 @@ In this task, you will verify that the database remains accessible after failove
 
     >[!Note] The heartbeat count can include records from previous monitoring runs that used the same PLC-WATCH identifier. Therefore, use the count to confirm that heartbeat records exist, not as an exact measure of the writes completed during this failover test.
 
-5. Verify that the connection reaches the current primary:
-
-    ```
-    SELECT
-    current_database() AS database_name,
-    pg_is_in_recovery() AS is_replica;
-    ```
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-90.png)
-
-    **Expected result:** database_name is schedpro and is_replica is false.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-91.png)
-
-6. Exit the PostgreSQL session:
+5. Exit the PostgreSQL session:
 
     `\q`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-92.png)
 
-7. If the read-only endpoint is accessible, connect to it using the following command:
-
-    `psql "host=$PGHOST_RO port=$PGPORT dbname=$PGDATABASE user=$PGUSER sslmode=require connect_timeout=10"`
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-93.png)
-
-8. Run the same recovery-status query. Confirm that pg_is_in_recovery() returns true.
-
-    ```
-    SELECT
-    current_database() AS database_name,
-    pg_is_in_recovery() AS is_replica;
-    ```
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-94.png)
-
-    Observe the output. If the reader endpoint connects to a standby, is_replica should be true. If it returns false, the endpoint is currently routing the connection to a primary; record the observed result rather than assuming the endpoint is unavailable.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-95.png)
-
-9. Exit the PostgreSQL session:
-
-    `\q`
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-96.png)
-
 ## Summary
 
-In this lab, you deployed Azure HorizonDB with PostgreSQL 17, configured zone-redundant high availability with a readable replica, and created the schedpro database to support manufacturing operations. You loaded sample data, executed SQL queries to analyze production activities, and validated read-only and read/write endpoint behavior. Finally, you initiated a forced failover, monitored database connectivity, measured the approximate write interruption, and validated recovery against SchedPro's 120-second recovery target.
+In this lab, you deployed Azure HorizonDB with PostgreSQL 17, configured zone-redundant high availability with a readable replica, and created the schedpro database to support manufacturing operations. You loaded sample data, executed SQL queries to analyze production activities, and validated read-only and read/write endpoint behavior. Finally, you initiated a failover, monitored database connectivity, measured the approximate write interruption, and validated recovery against SchedPro's 120-second recovery target.
