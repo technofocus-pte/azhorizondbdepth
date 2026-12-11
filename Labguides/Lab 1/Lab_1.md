@@ -72,7 +72,7 @@ Northstar developers cannot start building until a managed PostgreSQL environmen
     | Setting | Value |
     | --- | --- |
     | Subscription | @lab.CloudSubscription.Name |
-    | Resource group | @lab.CloudResourceGroup(HorizonDB-RG).Name |
+    | Resource group | Select Create New->enter+++HorizonDB-RG+++-> Select OK |
     | Cluster name | `northstar-hdb-@lab.LabInstance.Id` |
     | Region | @lab.CloudResourceGroup(HorizonDB-RG).Location |
     | PostgreSQL version | 17 |
@@ -83,9 +83,12 @@ Northstar developers cannot start building until a managed PostgreSQL environmen
     | Admin password | +++Password@123!+++ |
     
     Select **Next**.
+   
     **Note:** Keep the remaining settings at their defaults.
 
-    ![](./media/img33.png)
+    ![](./media/img102.png)
+
+    ![](./media/img103.png)
     
     ![](./media/img44.png)
 
