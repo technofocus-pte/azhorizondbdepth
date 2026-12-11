@@ -155,11 +155,11 @@ Deleting a database resource by mistake can disrupt applications and take hours 
     | Lock type | Delete |
     | Notes | `Protect the Northstar HorizonDB cluster from accidental deletion during development.` |
 
+    Select **OK**.
+
     ![](./media/img117.png)
 
-4. Select **OK**.
-
-5. Confirm that **northstar-hdb-delete-lock** appears in the list of locks.
+4. Confirm that **northstar-hdb-delete-lock** appears in the list of locks.
 
     ![](./media/img118.png)
 
