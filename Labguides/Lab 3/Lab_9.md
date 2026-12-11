@@ -717,7 +717,7 @@ In this task, you will establish a baseline before initiating the failover.
     If either monitor reports a connection failure before the failover begins, stop and troubleshoot it before proceeding.
 
 
-### Task 4: Initiate a forced failover in Azure HorizonDB
+### Task 4: Initiate a failover in Azure HorizonDB
 
 In this task, you will simulate an unplanned database interruption while the PLC gateway and OEE dashboard monitoring scripts continue running. You will observe how Azure HorizonDB handles the failover and restores database connectivity.
 
@@ -731,13 +731,9 @@ In this task, you will simulate an unplanned database interruption while the PLC
 
     ![](./media/img20.png)
 
-5. Select **Fail over.**
+4. While the failover is in progress, observe both Cloud Shell sessions. Do not stop the monitoring scripts.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image-84.png)
-
-6. While the failover is in progress, observe both Cloud Shell sessions. Do not stop the monitoring scripts.
-
-7. Record the results in the following table.
+5. Record the results in the following table.
 
     | **Observation** | **PLC gateway monitor (rw)** | **OEE dashboard monitor (ro)** |
     | --- | --- | --- |
