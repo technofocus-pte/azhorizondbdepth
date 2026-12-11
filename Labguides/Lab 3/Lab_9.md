@@ -21,7 +21,7 @@ Anja Brandt, VP of Manufacturing IT, has approved an initial deployment of Azure
 ### Objectives
 
 By the end of this lab, you will be able to:
-- Deploy Azure HorizonDB with PostgreSQL 17 and configure high availability with a readable replica.
+- Deploy Azure HorizonDB with PostgreSQL 17 and configure high availability with a reader node.
 - Create a manufacturing database and load sample production data.
 - Execute SQL queries to analyze work orders, production events, downtime, and quality alerts.
 - Validate read-only and read/write endpoint behavior.
@@ -31,7 +31,7 @@ By the end of this lab, you will be able to:
 
 ## Exercise 1: Provision the SchedPro HorizonDB cluster
 
-In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufacturing Execution System (MES). Configure PostgreSQL 17, zone-redundant high availability, and one readable replica. You will use the cluster in later exercises to load production data, run monitoring queries, and test failover behavior.
+In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufacturing Execution System (MES). Configure PostgreSQL 17, zone-redundant high availability, and one reader node. You will use the cluster in later exercises to load production data, run monitoring queries, and test failover behavior.
 
 ### Task 1: Open the create wizard
 
