@@ -49,6 +49,7 @@ After completing this lab, you will be able to:
     | Cluster name           | +++legalai-hdb-lab@lab.LabInstance.Id+++ |
     | Region                 | @lab.CloudResourceGroup(ResourceGroup1).Location                         |
     | PostgreSQL version     | 17                                 |
+    | Workload Type     | Dev/Test                                |
     | Compute                | Select Configure -> 4 vCores       |
     | High availability      | Disabled                           |
     | Authentication         | PostgreSQL authentication          |
@@ -141,11 +142,11 @@ After completing this lab, you will be able to:
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image27.png)
 
-1. Select Deploy->Custom settings.
+1. Select Deploy-> Custom settings.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image28.png)
 
-1. Increase Tokens per minute rate limit to 25000. Now select **Deploy.**
+1. Decrease Tokens per minute rate limit to 1000. Now select **Deploy.**
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image29.png)
 
@@ -161,11 +162,11 @@ After completing this lab, you will be able to:
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image32.png)
 
-1. Select Deploy ->Custom settings
+1. Select Deploy -> Custom settings
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image33.png)
 
-1. Increase Tokens per minute rate limit to **250000**. Select **Deploy**
+1. Decrease Tokens per minute rate limit to **1000**. Select **Deploy**
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image34.png)
 
