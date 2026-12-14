@@ -60,6 +60,7 @@ In this exercise, you will deploy an Azure HorizonDB cluster, configure a custom
     | Cluster name         | `finsecure-hdb-lab-@lab.labinstance.id`                    |
     | Region         | @lab.CloudResourceGroup(HorizonDB-RG).Location                     |
     | PostgreSQL version     | 17                     |
+    | Workload Type     | Dev/Test                     |
     | Compute        | 2 vCores, if available                 |
     | High availability    | Disabled for the lowest-complexity learning setup, if optional |
     | Authentication     | PostgreSQL authentication                |
