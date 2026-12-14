@@ -70,6 +70,7 @@ Create a dedicated HorizonDB cluster for the StreamNova search prototype.
     | Cluster name | `streamnova-@lab.LabInstance.Id` |
     | Region | @lab.CloudResourceGroup(HorizonDB-RG).Location |
     | PostgreSQL version | 17 |
+    | Workload Type     | Dev/Test                     |
     | Compute | 2 vCores, if available |
     | High availability | Disabled |
     | Authentication | PostgreSQL authentication |
