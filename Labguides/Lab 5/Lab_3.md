@@ -457,6 +457,7 @@ Generate a vector embedding for each catalog record using the registered embeddi
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image46.png)
 
     **Note**: If you encounter any warning or error, then you can execute the following command:
+
        ```
         UPDATE media.titles
         SET embedding = ai.embed(
@@ -467,7 +468,7 @@ Generate a vector embedding for each catalog record using the registered embeddi
         WHERE embedding IS NULL;
         ```
 
-2. Verify that embeddings have been generated:
+3. Verify that embeddings have been generated:
 
     ```
     SELECT
