@@ -1,13 +1,13 @@
 # Lab 5: Build Semantic and Hybrid Search Solutions for a Digital Media Platform on Azure HorizonDB
 
-**Estimated duration:** 65 minutes,
+**Estimated duration:** 65 minutes
 
 ## Scenario
 
 StreamNova Media is a European streaming platform offering more than 12,000 movies, series, and documentaries. Lucía Moreno, Head of Discovery Engineering, wants to improve content discovery so viewers can find relevant titles even when their search terms do not exactly match the catalog descriptions.
 
 The existing search experience presents two challenges:
-- **Limited keyword understanding:** A viewer searching for `stealing money from a safe` may not find a title describing a "robbery of a high-security vault" because the wording differs.
+- **Limited keyword understanding:** A viewer searching for stealing money from a safe may not find a title describing a "robbery of a high-security vault" because the wording differs.
 - **Limited semantic precision:** A viewer searching for a specific title, character, or code name expects exact terms to influence the results. Semantic similarity alone may not consistently prioritize those terms.
 
 
@@ -41,7 +41,7 @@ Create a dedicated HorizonDB cluster for the StreamNova search prototype.
 
 1. Open a web browser and navigate to +++https://portal.azure.com/+++.
 
-1. Sign in using the following lab credentials:
+2. Sign in using the following lab credentials:
 
     - **Username:** +++@lab.CloudPortalCredential(User1).Username+++
     - **TAP token:** +++@lab.CloudPortalCredential(User1).AccessToken+++
@@ -53,15 +53,15 @@ Create a dedicated HorizonDB cluster for the StreamNova search prototype.
     ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image3.png)
 
 
-1. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB (Preview)**.
+3. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB (Preview)**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image4.png)
+    ![](./media/img1.png)
+   
+4. Select **Create**.
 
-1. Select **Create**.
+    ![](./media/img2.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image5.png)
-
-1. Configure the cluster using the following values. Leave settings not listed here at their defaults.
+5. Configure the cluster using the following values. Leave settings not listed here at their defaults.
 
     | Setting | Value |
     | --- | --- |
@@ -77,31 +77,35 @@ Create a dedicated HorizonDB cluster for the StreamNova search prototype.
     | Administrator username | +++Mediaadmin+++ |
     | Password | +++Pass@1234+++ |
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image6.png)
+    Select **Next**
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image7.png)
+    ![](./media/img3.png)
 
-1. Under **Firewall rules**, enable **Allow public access from any Azure service within Azure to this cluster**.
+    ![](./media/img4.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image8.png)
+    ![](./media/img5.png)
 
-1. Select **Add current client IP address**, then select **Review + create**.
+    ![](./media/img6.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image9.png)
+6. Under **Firewall rules**, enable **Allow public access from any Azure service within Azure to this cluster**.
 
-1. Review the configuration, select **Create**, and wait for the deployment to finish.
+    ![](./media/img7.png)
+    
+7. Select **Add current client IP address**, then select **Review + create**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image10.png)
+    ![](./media/img8.png)
 
-1. Select **Go to resource group**, open the HorizonDB cluster.
+8. Review the configuration, select **Create**, and wait for the deployment to finish.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image11.png)
+    ![](./media/img9.png)
+    
+9. Select **Go to resource**, open the HorizonDB cluster.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image12.png)
+    ![](./media/img10.png)
 
-1. Copy the **Cluster endpoint** into notepad. You will need it when connecting through Visual Studio Code.
+10. Copy the **Read-Write endpoint** into notepad. You will need it when connecting through Visual Studio Code.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image13.png)
+    ![](./media/img11.png)
 
 
 ### Task 2: Create the parameter group and attach it to the cluster
