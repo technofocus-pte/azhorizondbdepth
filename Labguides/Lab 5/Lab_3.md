@@ -53,7 +53,7 @@ Create a dedicated HorizonDB cluster for the StreamNova search prototype.
     ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image3.png)
 
 
-3. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB (Preview)**.
+3. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB**.
 
     ![](./media/img1.png)
    
@@ -114,13 +114,13 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
 
 1. In the left navigation pane, select **Settings > Parameters**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image14.png)
+    ![](./media/img12.png)
 
-1. Next to **Parameter group**, select **(create)**.
+2. Select **+ Create parameter group**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image15.png)
-
-1. Enter the following values, then select **Next**.
+    ![](./media/img13.png)
+   
+3. Enter the following values, then select **Next**.
 
     | Setting | Value |
     | --- | --- |
@@ -130,11 +130,13 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
     | PostgreSQL version | 17 |
     | Parameter group (base) | PostgreSQL 17 |
 
-1. Select **Next**.
+     Select **Next**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image16.png)
+    ![](./media/img14.png)
 
-1. Find the `azure.extensions` parameter and enable the following extensions:
+    ![](./media/img15.png)
+
+4. Find the `azure.extensions` parameter and enable the following extensions:
 
     `azure_ai, vector, pg_diskann, pg_textsearch`
 
@@ -148,27 +150,27 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image20.png)
 
-1. Find `shared_preload_libraries` and enable:
+5. Find `shared_preload_libraries` and enable:
 
     `pg_textsearch`
 
-1. Select **Create**.
+6. Select **Create**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image21.png)
 
-1. Select **Go to resource**, then open the HorizonDB cluster.
+7. Select **Go to resource**, then open the HorizonDB cluster.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image22.png)
 
-1. Navigate to **Settings > Parameters** and select **(change)** next to **Parameter group**.
+8. Navigate to **Settings > Parameters** and select **(change)** next to **Parameter group**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image23.png)
+    ![](./media/img16.png)
+   
+9. Select `media-pg-@lab.LabInstance.Id` and **save** the change.
 
-1. Select `media-pg-@lab.LabInstance.Id` and save the change.
+    ![](./media/img17.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image24.png)
-
-1. The `azure.extensions` parameter is static, so attaching the parameter group triggers a cluster restart. Wait for the operation to finish.
+10. The `azure.extensions` parameter is static, so attaching the parameter group triggers a cluster restart. Wait for the operation to finish.
 
     On the **Parameters** page, select **Refresh** and confirm that the parameter group is `media-pg-@lab.LabInstance.Id` and `azure.extensions` includes `azure_ai, vector, pg_diskann, and pg_textsearch`
 
@@ -183,7 +185,7 @@ The search solution needs an embedding model to convert catalog descriptions and
 
 1. Reuse the embedding deployment from Lab 2 in Microsoft Foundry, such as `text-embedding-3-small`, which produces 1,536-dimensional embeddings.
 
-1. Navigate to Foundry resource->Go to Foundry Portal to record the following deployment details for use in the subsequent tasks:
+2. Navigate to Foundry resource->Go to Foundry Portal to record the following deployment details for use in the subsequent tasks:
 
     - Endpoint URL
     - API key
@@ -203,11 +205,11 @@ Create a dedicated database for the StreamNova catalog so that the lab's tables,
 
     >[!Note] If the PostgreSQL extension is not available, select **Extensions**, search for `PostgreSQL`, and install the appropriate extension.
 
-1. Select **+ Add connection**.
+2. Select **+ Add connection**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image28.png)
 
-1. Enter the following connection details.
+3. Enter the following connection details.
 
     | Setting | Value |
     | --- | --- |
@@ -219,35 +221,35 @@ Create a dedicated database for the StreamNova catalog so that the lab's tables,
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image29.png)
 
-1. Select **Test connection** to verify the connection.
+4. Select **Test connection** to verify the connection.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image30.png)
 
-1. After the test succeeds, select **Save & Connect**.
+5. After the test succeeds, select **Save & Connect**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image31.png)
 
-1. Select **New Query**.
+6. Select **New Query**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image32.png)
 
-1. Execute the following command to create the lab database:
+7. Execute the following command to create the lab database:
 
     `CREATE DATABASE streamnova_lab;`
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image33.png)
 
-1. In the PostgreSQL extension's connection explorer, right-click the HorizonDB connection and select **Edit connection**.
+8. In the PostgreSQL extension's connection explorer, right-click the HorizonDB connection and select **Edit connection**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image34.png)
 
-1. Set the database name to `streamnova_lab`, then select **Save & Connect**.
+9. Set the database name to `streamnova_lab`, then select **Save & Connect**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image35.png)
 
-1. After reconnecting, refresh the connection. It takes 4-5 mins to reflect the changes.
+10. After reconnecting, refresh the connection. It takes 4-5 mins to reflect the changes.
 
-1. Open a new SQL query window and run the following command to verify the current database and connection:
+11. Open a new SQL query window and run the following command to verify the current database and connection:
 
     ```
     SELECT
@@ -275,7 +277,7 @@ Confirm that the cluster parameters are configured correctly, create the extensi
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image37.png)
 
-1. Create the extensions:
+2. Create the extensions:
 
     ```
     CREATE EXTENSION IF NOT EXISTS vector;
@@ -286,7 +288,7 @@ Confirm that the cluster parameters are configured correctly, create the extensi
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image38.png)
 
-1. Verify the installation:
+3. Verify the installation:
 
     ```
     SELECT extname, extversion
@@ -312,7 +314,7 @@ Register the embedding deployment from Task 3 in the model registry. The registe
     SELECT model_registry.model_add(
         'my-embedding',                               -- alias
         'https://<your-resource>.openai.azure.com/',  -- endpoint URL
-        '<embedding-deployment-name>',                -- deployment name
+        'text-embedding-3-small',                -- deployment name
         'text-embedding-3-small',                     -- model name
         NULL,                                         -- API version
         'subscription-key',                           -- auth type
@@ -322,7 +324,7 @@ Register the embedding deployment from Task 3 in the model registry. The registe
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image40.png)
 
-1. Verify the registration:
+2. Verify the registration:
 
     `SELECT * FROM model_registry.model_list_all();`
 
@@ -347,7 +349,7 @@ Create the schema and table that will store the StreamNova media catalog.
 
 1. Open a new SQL query window connected to `streamnova_lab`.
 
-1. Run the following SQL:
+2. Run the following SQL:
 
     ```
     CREATE SCHEMA IF NOT EXISTS media;
@@ -415,7 +417,7 @@ Populate the catalog with representative movies, series, and documentaries.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image43.png)
 
-1. Build the combined search text:
+2. Build the combined search text:
 
     ```
     UPDATE media.titles
@@ -424,7 +426,7 @@ Populate the catalog with representative movies, series, and documentaries.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image44.png)
 
-1. Verify the number of records:
+3. Verify the number of records:
 
     ```
     SELECT COUNT(*) AS total_titles
@@ -454,7 +456,18 @@ Generate a vector embedding for each catalog record using the registered embeddi
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image46.png)
 
-1. Verify that embeddings have been generated:
+    **Note**: If you encounter any warning or error, then you can execute the following command:
+       ```
+        UPDATE media.titles
+        SET embedding = ai.embed(
+            text       => search_text,
+            model      => 'my-embedding',
+            dimensions => 1536
+        )::vector
+        WHERE embedding IS NULL;
+        ```
+
+2. Verify that embeddings have been generated:
 
     ```
     SELECT
@@ -485,7 +498,7 @@ Create indexes for the two retrieval methods used in the lab.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image48.png)
 
-1. Create a DiskANN index for vector retrieval:
+2. Create a DiskANN index for vector retrieval:
 
     ```
     CREATE INDEX idx_titles_vec
@@ -756,7 +769,7 @@ A viewer wants to discover comedy series. Use a BM25 keyword query and filter th
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image56.png)
 
-1. Inspect the metadata values in the catalog:
+2. Inspect the metadata values in the catalog:
 
     ```
     SELECT
