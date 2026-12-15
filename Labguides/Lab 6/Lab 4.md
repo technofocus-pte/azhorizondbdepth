@@ -211,41 +211,39 @@ This task creates a parameter group that enables the extensions the lab needs, t
 
 5. Select **Go to resource** -> open the newly created cluster.
 
-6. Create the parameter group.
-
     ![](./media/img20.png)
 
     ![](./media/img21.png)
 
-7. Navigate to **Settings > Parameters** and select **(change)** next to Parameter group.
+6. Navigate to **Settings > Parameters** and select **(change)** next to Parameter group.
 
    ![](./media/img22.png)
 
-8. Select **legalai-pg** and **save** the change.
+7. Select **legalai-pg** and **save** the change.
 
     ![](./media/img23.png)
 
-9. Open Cloud Shell from the Azure portal toolbar. Select **Bash**.
+8. Open Cloud Shell from the Azure portal toolbar. Select **Bash**.
     
 	![](./media/img24.png)
    
-11. Select **No storage account required**, select your subscription, and then select **Apply**. Wait for Azure Cloud Shell to initialize.
+9. Select **No storage account required**, select your subscription, and then select **Apply**. Wait for Azure Cloud Shell to initialize.
 
 	![](./media/img24.png)
 
-13. Run the following command to connect with HorizonDB. Replace `<Read_Write_ENDPOINT>` with the cluster endpoint from the portal and enter the administrator password when prompted.
+10. Run the following command to connect with HorizonDB. Replace `<Read_Write_ENDPOINT>` with the cluster endpoint from the portal and enter the administrator password when prompted.
 
     `psql "host=<Read_Write_ENDPOINT> port=5432 dbname=postgres user=lawadmin sslmode=require"`
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image53.png)
 
-14. Enter the password as +++Pass@1234+++.
+11. Enter the password as +++Pass@1234+++.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image54.png)
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image55.png)
 
-15. Run these queries:
+12. Run these queries:
 
     ```sql
     SHOW azure.extensions;
