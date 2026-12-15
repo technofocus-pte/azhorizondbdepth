@@ -794,14 +794,11 @@ The supplied agent.py file contains the complete implementation of the Legal Res
 
 ### Task 4: Test the agent
 
-Run +++python agent.py+++ and ask these questions one at a time. Watch the [step] lines, because they show which tool the model chose.
+Run +++python agent.py+++ and ask the following question. Watch the [step] lines, because they show which tool the model chose.
 
 | **Test** | **Question** | **What You Should See** |
 |----------|--------------|-------------------------|
 | 1 | Can a court narrow an overbroad non-compete instead of striking it down? | search_documents followed by find_related_documents for CASE-002. The answer cites CASE-002, CASE-001, and supporting documents such as MEMO-002. |
-| 2 | What is the reasonableness test for non-competes, and which later documents rely on it? | CASE-001 and its three elements: duration, geographic area, and scope of activity. Related documents: CASE-002, CASE-003, and MEMO-001. |
-| 3 | Is a non-compete in the sale of a business treated differently from one in employment? | CASE-003 explains the more lenient treatment of sale-of-business restrictions and the five-year restriction upheld. |
-| 4 | What is the law on cryptocurrency taxation? | The agent states that the research library does not contain relevant information and does not invent an answer. |
 
 >[!Note] The wording of answers varies between runs, and it also depends on the chat model you deployed. Judge the tools used, the documents retrieved and the citations, not the exact sentences. If the model replies with text that is not JSON, the program asks it to try again, up to five steps.
 
@@ -809,15 +806,6 @@ Run +++python agent.py+++ and ask these questions one at a time. Watch the [step
 
 ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image94.png)
 
-![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image95.png)
-
-![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image96.png)
-
-![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image97.png)
-
-![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image99.png)
-
-![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image100.png)
 
 >[!Note] Your agent may quote matter notes (NOTE-) in its answers, because you are connected as the administrator.
 
