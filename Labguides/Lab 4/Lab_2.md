@@ -41,16 +41,14 @@ In this exercise, you will deploy an Azure HorizonDB cluster, configure a custom
 
     ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image3.png)
 
-3. Select **Create a resource**.
+3. In the search box at the top of the page, enter +++Azure HorizonDB+++. Under Services, select **Azure HorizonDB**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image4.png)
+    ![](./media/img1.png)
 
-4. Search for `Azure HorizonDB`. Under **Azure HorizonDB (Preview)**, select **Create**, then **Azure HorizonDB (Preview)**.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image5.png)
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image6.png)
-
+4. Select **Create**.
+   
+   ![](./media/img2.png)
+   
 5. Configure the cluster with the following settings, then select **Next**.
 
     | **Setting**    | **Suggested value**                |
@@ -69,37 +67,34 @@ In this exercise, you will deploy an Azure HorizonDB cluster, configure a custom
 
     Select **Next**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image7.png)
+   ![](./media/img5.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image8.png)
+   ![](./media/img6.png)
 
-6. Under **Firewall rule**, enable **Allow public access from any Azure service within Azure to this cluster**.
+   ![](./media/img7.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image9.png)
 
-7. Select **Add your current public IP address to the firewall allowlist**, then select **Review + create**.
+7. Under **Firewall rule**, enable **Allow public access from any Azure service within Azure to this cluster**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image10.png)
+    ![](./media/img8.png)
+   
+9. Select **Add your current public IP address to the firewall allowlist**, then select **Review + create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image11.png)
+    ![](./media/img9.png)
 
-8. Select **Create.**
+10. Select **Create.**
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image12.png)
+    ![](./media/img10.png)
 
-9. Wait 10-15 minutes for the deployment to finish.
+11. Wait 10-15 minutes for the deployment to finish.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image13.png)
+12. Select **Go to resource**.
 
-10. Select **Go to resource group**, then open the cluster.
+    ![](./media/img11.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image14.png)
+13. Copy the **Read-Write endpoint** into a text editor. You will use it in the next exercises.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image15.png)
-
-11. Copy the **Cluster endpoint** into a text editor. You will use it in the next exercises.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image16.png)
+    ![](./media/img12.png)
 
 
 ### Task 2: Create a parameter group and allow-list the extensions
