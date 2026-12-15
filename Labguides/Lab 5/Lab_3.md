@@ -466,7 +466,8 @@ Generate a vector embedding for each catalog record using the registered embeddi
             dimensions => 1536
         )::vector
         WHERE embedding IS NULL;
-        ```
+
+       ```
 
 3. Verify that embeddings have been generated:
 
