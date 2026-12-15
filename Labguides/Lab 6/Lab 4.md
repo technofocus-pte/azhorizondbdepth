@@ -13,10 +13,10 @@ In this lab, you build a GraphRAG-based Legal Research Agent using Azure Horizon
 After completing this lab, you will be able to:
 
 1. Register AI models and create SQL wrapper functions in HorizonDB.
-1. Combine vector search and Apache AGE graph traversal for document retrieval.
-1. Build SQL-based GraphRAG retrieval workflows.
-1. Develop a Python tool-calling agent with persistent conversation memory.
-1. Validate agent responses using retrieved documents and citation relationships.
+2. Combine vector search and Apache AGE graph traversal for document retrieval.
+3. Build SQL-based GraphRAG retrieval workflows.
+4. Develop a Python tool-calling agent with persistent conversation memory.
+5. Validate agent responses using retrieved documents and citation relationships.
 
 
 ## Exercise 0: Environment setup
@@ -25,7 +25,7 @@ After completing this lab, you will be able to:
 
 1. Open a web browser and navigate to +++https://portal.azure.com/+++.
 
-1. Sign in to the Azure portal using the following credentials: Username - +++@lab.CloudPortalCredential(User1).Username+++ TAP Token - +++@lab.CloudPortalCredential(User1).AccessToken+++
+2. Sign in to the Azure portal using the following credentials: Username - +++@lab.CloudPortalCredential(User1).Username+++ TAP Token - +++@lab.CloudPortalCredential(User1).AccessToken+++
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image1.png)
 
@@ -33,15 +33,15 @@ After completing this lab, you will be able to:
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image3.png)
 
-1. In the search box at the top of the page, enter `Azure HorizonDB`. Under Services, select **Azure HorizonDB**.
+3. In the search box at the top of the page, enter `Azure HorizonDB`. Under Services, select **Azure HorizonDB**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image4.png)
+    ![](./media/img1.png)
 
-1. Select **Create**.
+4. Select **Create**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image5.png)
+    ![](./media/img2.png)
 
-1. Use these values and leave everything else at its default.
+5. Use these values and leave everything else at its default.
 
     | **Setting**            | **Value**                          |
     |------------------------|------------------------------------|
@@ -56,37 +56,40 @@ After completing this lab, you will be able to:
     | Administrator username | +++lawadmin+++                     |
     | Password               | +++Pass@1234+++                    |
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image6.png)
+    Select **Next**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image7.png)
+    ![](./media/img3.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image8.png)
+	![](./media/img4.png)
+	
+	![](./media/img5.png)
+	
+	![](./media/img6.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image9.png)
+	![](./media/img7.png)
 
-1. On the **Networking** tab, make sure the connectivity method is **Public access**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image10.png)
+6. On the **Networking** tab, make sure the connectivity method is **Public access**.
 
-1. Under firewall rules, enable **Allow public access from any Azure service within Azure to this cluster**.
+    ![](./media/img8.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image11.png)
+7. Under firewall rules, enable **Allow public access from any Azure service within Azure to this cluster**.
 
-1. Select **Add current client IP address** to add your current public IP address to the firewall rules. Select **Review + create**.
+    ![](./media/img9.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image12.png)
+8. Select **Add current client IP address** to add your current public IP address to the firewall rules. Select **Review + create**.
 
-1. Select **Create** and wait 10 to 15 minutes to complete the deployment.
+    ![](./media/img10.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image13.png)
+9. Select **Create** and wait 10 to 15 minutes to complete the deployment.
 
-1. Select **Go to resource group** -> **HorizonDB cluster** and copy the **Cluster endpoint**.
+    ![](./media/img11.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image14.png)
+10. Select **Go to resource** and copy the **Read-Write endpoint**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image15.png)
+    ![](./media/img12.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image16.png)
+    ![](./media/img13.png)
 
 
 ### Task 2: Prepare your own models (bring your own model)
@@ -95,15 +98,15 @@ After completing this lab, you will be able to:
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image17.png)
 
-1. From the left navigation expand **All models, agents and tools**->select **Microsoft Foundry**.
+2. From the left navigation expand **All models, agents and tools**->select **Microsoft Foundry**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image18.png)
 
-1. Select **Create**.
+3. Select **Create**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image19.png)
 
-1. Enter the following details to create a Foundry project:
+4. Enter the following details to create a Foundry project:
 
     | Setting              | Suggested value             |
     |----------------------|-----------------------------|
@@ -118,59 +121,59 @@ After completing this lab, you will be able to:
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image21.png)
 
-1. Select **Create**.
+5. Select **Create**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image22.png)
 
-1. Select **Go to resource**.
+6. Select **Go to resource**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image23.png)
 
-1. Select **Go to Foundry portal**.
+7. Select **Go to Foundry portal**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image24.png)
 
-1. In the Use model section select **view deployments**.
+8. In the Use model section select **view deployments**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image25.png)
 
-1. Select **Deploy a base model**.
+9. Select **Deploy->Deploy a base model**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image26.png)
 
-1. Search `text-embedding` in the search bar. Then select **text-embedding-3-small** model.
+10. Search `text-embedding` in the search bar. Then select **text-embedding-3-small** model.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image27.png)
 
-1. Select Deploy-> Custom settings.
+11. Select Deploy-> Custom settings.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image28.png)
 
-1. Decrease Tokens per minute rate limit to 1000. Now select **Deploy.**
+12. Decrease Tokens per minute rate limit to 1000. Now select **Deploy.**
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image29.png)
+    !![](./media/img14.png)
 
-1. Save the value of Endpoint and key in the notepad you will use them in the upcoming tasks.
+13. Save the value of Endpoint and key in the notepad we will use them in the upcoming tasks.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image30.png)
 
-1. Now deploy chat model. Select **Deploy a base model.**
+14. Now deploy chat model. Select **Deploy->Deploy a base model.**
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image31.png)
 
-1. So search for `gpt-5.1` in the search bar and then select gpt-5.1 model from the search result.
+15. So search for `gpt-5.1` in the search bar and then select gpt-5.1 model from the search result.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image32.png)
 
-1. Select Deploy -> Custom settings
+16. Select Deploy -> Custom settings
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image33.png)
 
-1. Decrease Tokens per minute rate limit to **1000**. Select **Deploy**
+17. Decrease Tokens per minute rate limit to **1000**. Select **Deploy**
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image34.png)
-
-1. Save the Endpoint and key values in the notepad we will use them in the upcoming task.
+    ![](./media/img15.png)
+    
+18. Save the Endpoint and key values in the notepad we will use them in the upcoming task.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image35.png)
 
@@ -179,109 +182,70 @@ After completing this lab, you will be able to:
 
 This task creates a parameter group that enables the extensions the lab needs, then attaches it to the cluster. It sets only two parameters, and every other setting keeps its default.
 
-Use Azure Cloud Shell (Bash) or any terminal with the Azure CLI installed.
+1. In the left navigation pane, select **Settings -> Parameters->+ Create parameter group**.
 
-1. Open **Cloud Shell** from the Azure portal toolbar. Select **Bash**.
+    ![](./media/img16.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image36.png)
+2. Enter the following values, then select **Next**.
 
-1. Select **No storage account required**, select your subscription, and then select **Apply**. Wait for Azure Cloud Shell to initialize.
+    | Setting | Value |
+    | --- | --- |
+    | Resource Group | @lab.CloudResourceGroup(HorizonDB-RG).Name |
+    | Parameter group name | `legalai-pg` |
+    | Region | canadacentral|
+    | PostgreSQL version | 17 |
+    | Parameter group (base) | PostgreSQL 17 |
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image37.png)
+     Select **Next**.
+    ![](./media/img17.png)
 
-1. Run the following command to login into azure:
+3. Find the `azure.extensions` parameter and enable the following extensions:
 
-    `az login`
+	**age,azure_ai,pg_diskann,vector**
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image38.png)
+   ![](./media/img18.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image39.png)
+4. Find the `shared_preload_libraries` parameter and enable **age**. Select Create
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image40.png)
+    ![](./media/img19.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image41.png)
+5. Select **Go to resource** -> open the newly created cluster.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image42.png)
+6. Create the parameter group.
 
-1. Enter `1` and press enter.
+    ![](./media/img20.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image43.png)
+    ![](./media/img21.png)
 
-1. Set the names you will use in the following commands. Replace the cluster name if yours is different.
+7. Navigate to **Settings > Parameters** and select **(change)** next to Parameter group.
 
-    ```bash
-    RG="ResourceGroup1"
-    CLUSTER="legalai-hdb-lab@lab.LabInstance.Id"
-    PG="legalai-pg"
-    ```
+   ![](./media/img22.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image44.png)
+8. Select **legalai-pg** and **save** the change.
 
-1. Create the parameter group.
+    ![](./media/img23.png)
 
-    ```bash
-    az horizondb parameter-group create \
-      --name $PG \
-      --resource-group $RG \
-      --location centralus \
-      --version 17 \
-      --parameters "azure.extensions=age,azure_ai,pg_diskann,vector" "shared_preload_libraries=age" \
-      --apply-immediately true \
-      --description "Lab 4 AGE and vector settings"
-    ```
+9. Open Cloud Shell from the Azure portal toolbar. Select **Bash**.
+    
+	![](./media/img24.png)
+   
+11. Select **No storage account required**, select your subscription, and then select **Apply**. Wait for Azure Cloud Shell to initialize.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image45.png)
+	![](./media/img24.png)
 
-1. Enter`y`
+13. Run the following command to connect with HorizonDB. Replace `<Read_Write_ENDPOINT>` with the cluster endpoint from the portal and enter the administrator password when prompted.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image46.png)
-
-1. Check that the group was created.
-
-    `az horizondb parameter-group show --name $PG --resource-group $RG`
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image47.png)
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image48.png)
-
-1. Attach the parameter group to the cluster. The cluster restarts automatically, which can take several minutes.
-
-    ```bash
-    SUB=$(az account show --query id -o tsv)
-
-    az horizondb update \
-      --name $CLUSTER \
-      --resource-group $RG \
-      --parameter-group "/subscriptions/$SUB/resourceGroups/$RG/providers/Microsoft.HorizonDb/parameterGroups/$PG"
-    ```
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image49.png)
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image50.png)
-
-1. Confirm the cluster is connected to the group.
-
-    `az horizondb parameter-group list-connections --name $PG --resource-group $RG`
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image51.png)
-
-    Your cluster name should appear in the output.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image52.png)
-
-1. After the restart finishes, connect with psql. Replace `<CLUSTER_ENDPOINT>` with the cluster endpoint from the portal and enter the administrator password when prompted.
-
-    `psql "host=<CLUSTER_ENDPOINT> port=5432 dbname=postgres user=lawadmin sslmode=require"`
+    `psql "host=<Read_Write_ENDPOINT> port=5432 dbname=postgres user=lawadmin sslmode=require"`
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image53.png)
 
-1. Enter password as +++Pass@1234+++.
+14. Enter the password as +++Pass@1234+++.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image54.png)
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image55.png)
 
-1. Run these queries:
+15. Run these queries:
 
     ```sql
     SHOW azure.extensions;
@@ -303,21 +267,21 @@ Use Azure Cloud Shell (Bash) or any terminal with the Azure CLI installed.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image58.png)
 
-1. Enter `\q` to terminate the connection:
+2. Enter `\q` to terminate the connection:
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image59.png)
 
-1. Open Visual Studio code and navigate to PostgreSQL extension.
+3. Open Visual Studio code and navigate to PostgreSQL extension.
 
-    >[!Note] If the PostgresSQL extension is not available in the VS code go to extensions->search for PostgresSQL->select install.
+    >[!Note] If the PostgreSQL extension is not available in the VS code go to extensions->search for PostgreSQL -> select install.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image60.png)
 
-1. Select **+Add connection**.
+4. Select **+Add connection**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image61.png)
 
-1. Enter the following connection details:
+5. Enter the following connection details:
 
     | Setting      | Suggested value                                              |
     |--------------|--------------------------------------------------------------|
@@ -329,19 +293,19 @@ Use Azure Cloud Shell (Bash) or any terminal with the Azure CLI installed.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image62.png)
 
-1. Select **Test connection** to check the connection.
+6. Select **Test connection** to check the connection.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image63.png)
 
-1. After running Test connection successfully select **Save & Connect**.
+7. After running Test connection successfully, select **Save & Connect**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image64.png)
 
-1. Select **New Query**.
+8. Select **New Query**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image65.png)
 
-1. Enter the following query to create new extensions and then select Play button to run the query:
+9. Enter the following query to create new extensions and then select Play button to run the query:
 
     ```sql
     CREATE EXTENSION IF NOT EXISTS vector;
@@ -384,7 +348,7 @@ The application never calls the model functions directly. First, you register yo
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image68.png)
 
-1. Similarly Register the chat model
+2. Similarly, register the chat model
 
     ```sql
     SELECT model_registry.model_add(
@@ -400,7 +364,7 @@ The application never calls the model functions directly. First, you register yo
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image69.png)
 
-1. Run the following query to verify model registration
+3. Run the following query to verify model registration
 
     ```sql
     SELECT *
@@ -411,7 +375,7 @@ The application never calls the model functions directly. First, you register yo
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image70.png)
 
-1. Create the legal schema and the two wrapper functions. These functions provide a consistent interface for the application, regardless of which registered models are used.
+4. Create the legal schema and the two wrapper functions. These functions provide a consistent interface for the application, regardless of which registered models are used.
 
     ```sql
     CREATE SCHEMA IF NOT EXISTS legal;
@@ -443,7 +407,7 @@ The application never calls the model functions directly. First, you register yo
 
 	![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image71.png)
 
-1. Run the following queries to test both functions.
+5. Run the following queries to test both functions.
 
     **Query 1:**
 
@@ -583,7 +547,7 @@ LIMIT 3;
 
 ### Task 2: Create the graph lookup functions
 
-The first function runs the openCypher queries. AGE needs a literal query string, so the function builds the full statement with format() and runs it with EXECUTE. It checks the ID format first. It returns documents that the starting document cites and documents that cite it.
+1. The first function runs the openCypher queries. AGE needs a literal query string, so the function builds the full statement with format() and runs it with EXECUTE. It checks the ID format first. It returns documents that the starting document cites and documents that cite it.
 
 ```sql
 CREATE OR REPLACE FUNCTION legal.graph_neighbors(p_doc_id text)
@@ -614,7 +578,7 @@ $fn$;
 
 ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image80.png)
 
-The second function adds titles from the relational table. It lists the documents that the starting document cites first (the authority it rests on), then the documents that cite it:
+2. The second function adds titles from the relational table. It lists the documents that the starting document cites first (the authority it rests on), then the documents that cite it:
 
 ```sql
 CREATE OR REPLACE FUNCTION legal.related_docs(p_doc_id text, p_limit int DEFAULT 4)
@@ -836,9 +800,8 @@ Run +++python agent.py+++ and ask these questions one at a time. Watch the [step
 |----------|--------------|-------------------------|
 | 1 | Can a court narrow an overbroad non-compete instead of striking it down? | search_documents followed by find_related_documents for CASE-002. The answer cites CASE-002, CASE-001, and supporting documents such as MEMO-002. |
 | 2 | What is the reasonableness test for non-competes, and which later documents rely on it? | CASE-001 and its three elements: duration, geographic area, and scope of activity. Related documents: CASE-002, CASE-003, and MEMO-001. |
-| 3 | What did I ask you first in this session? | recall_memory retrieves the conversation history and identifies the first question asked in the session. |
-| 4 | Is a non-compete in the sale of a business treated differently from one in employment? | CASE-003 explains the more lenient treatment of sale-of-business restrictions and the five-year restriction upheld. |
-| 5 | What is the law on cryptocurrency taxation? | The agent states that the research library does not contain relevant information and does not invent an answer. |
+| 3 | Is a non-compete in the sale of a business treated differently from one in employment? | CASE-003 explains the more lenient treatment of sale-of-business restrictions and the five-year restriction upheld. |
+| 4 | What is the law on cryptocurrency taxation? | The agent states that the research library does not contain relevant information and does not invent an answer. |
 
 >[!Note] The wording of answers varies between runs, and it also depends on the chat model you deployed. Judge the tools used, the documents retrieved and the citations, not the exact sentences. If the model replies with text that is not JSON, the program asks it to try again, up to five steps.
 
@@ -851,8 +814,6 @@ Run +++python agent.py+++ and ask these questions one at a time. Watch the [step
 ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image96.png)
 
 ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image97.png)
-
-![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image98.png)
 
 ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%206/media/image99.png)
 
