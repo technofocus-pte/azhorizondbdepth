@@ -31,7 +31,7 @@ In this task, you create a two-vCore HorizonDB cluster in the Azure portal.
 
 1. Open a web browser and go to +++https://portal.azure.com/+++.
 
-1. Sign in to the Azure portal with the following credentials:
+2. Sign in to the Azure portal with the following credentials:
 
     - **Username:** +++@lab.CloudPortalCredential(User1).Username+++
     - **TAP Token:** +++@lab.CloudPortalCredential(User1).AccessToken+++
@@ -43,15 +43,15 @@ In this task, you create a two-vCore HorizonDB cluster in the Azure portal.
     ![A screenshot of a computer  AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image3.png)
 
 
-1. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB**.
+3. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image4.png)
+    ![](./media/img1.png)
 
-1. Select **Create**.
+4. Select **Create**.
 
-    ![A screenshot of a computer  AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image5.png)
+    ![](./media/img2.png)
 
-1. On the **Basics** tab, enter the values in the following table. Leave all other settings at their defaults, and then select **Next**.
+5. On the **Basics** tab, enter the values in the following table. Leave all other settings at their defaults, and then select **Next**.
 
     | **Setting** | **Value** |
     |---|---|
@@ -60,44 +60,44 @@ In this task, you create a two-vCore HorizonDB cluster in the Azure portal.
     | Cluster name | `cartwise@lab.LabInstance.Id` |
     | Region | @lab.CloudResourceGroup(HorizonDB-RG).Location |
     | PostgreSQL version | 17 |
+    | Workload type | Dev/Test |
     | vCores | 2 |
     | High availability | Disabled |
     | Authentication | PostgreSQL authentication |
     | Admin username | +++cartwise+++ |
     | Admin password | +++Password@123!+++ |
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image6.png)
+    ![](./media/img3.png)
+   
+    ![](./media/img4.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image7.png)
+6. On the **Networking** tab, under **Firewall rules**, select **Allow public access from any Azure service within Azure to this cluster**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image8.png)
+    ![](./media/img5.png)
 
-1. On the **Networking** tab, under **Firewall rules**, select **Allow public access from any Azure service within Azure to this cluster**.
+7. Select **Add current client IP address** to add your public IP address to the firewall rules, and then select **Review + create**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image9.png)
+    ![](./media/img6.png)
 
-1. Select **Add current client IP address** to add your public IP address to the firewall rules, and then select **Review + create**.
+8. Review the summary, and then select **Create**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image10.png)
+    ![](./media/img7.png)
 
-1. Review the summary, and then select **Create**.
+9. Wait for the deployment to finish. This takes about 10 to 15 minutes.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image11.png)
-
-1. Wait for the deployment to finish. This takes about 10 to 15 minutes.
-
-1. When the deployment completes, select **Go to resource group**, and then open the newly created HorizonDB cluster.
+10. When the deployment completes, select **Go to resource**, and then open the newly created HorizonDB cluster.
+    ![](./media/img8.png)
 
 
 ### Task 2: Create the parameter group and allow-list the extensions
 
 In this task, you create a parameter group that allows five extensions and preloads two of them. Preloaded libraries are static parameters, so the cluster restarts when you attach the group.
 
-1. In the Azure portal, open the cluster **cartwise@lab.LabInstance.Id**, and then select **Settings** \> **Parameters**. Next to **Parameter group**, select **(create)**.
+1. In the Azure portal, open the cluster **cartwise@lab.LabInstance.Id**, and then select **Settings** \> **Parameters**. Select **+ Create parameter group**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image12.png)
-
-1. On the **Create a parameter group** page, enter the following values, and then select **Next**.
+   ![](./media/img10.png)
+   
+2. On the **Create a parameter group** page, enter the following values, and then select **Next**.
 
     | **Setting** | **Value** |
     |---|---|
@@ -108,40 +108,43 @@ In this task, you create a parameter group that allows five extensions and prelo
     | PostgreSQL version | 17 |
     | Parameter group (base) | PostgreSQL 17 |
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image13.png)
+    ![](./media/img11.png)
 
-1. On the parameters page, filter for `azure.extensions`. In the parameter drop-down list, select the following values: **pg_cron**, **pg_trgm**, **pg_stat_statements**, **pg_buffercache** and **pgstattuple**.
+3. On the parameters page, filter for `azure.extensions`. In the parameter drop-down list, select the following values: **pg_cron**, **pg_trgm**, **pg_stat_statements**, **pg_buffercache** and **pgstattuple**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image14.png)
 
-1. Search for `shared_preload_libraries`. In the drop-down list, select **pg_cron** and **pg_stat_statements**.
+4. Search for `shared_preload_libraries`. In the drop-down list, select **pg_cron** and **pg_stat_statements**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image15.png)
 
-1. Search for `pg_stat_statements.track`, and set the value to `top`. Then select **Create**.
+5. Search for `pg_stat_statements.track`, and set the value to **top**. Then select **Create**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image16.png)
 
-1. Select **Go to resource**, and then open the HorizonDB cluster.
+6. Select **Go to resource**, and then open the HorizonDB cluster.
 
     >[!Note] The deployment takes 4 to 5 minutes to complete.
+    
+    ![](./media/img12.png)
+   
+    ![](./media/img13.png)
 
-1. Select **Settings** \> **Parameters**, and then select **(change)** next to **Parameter group**.
+7. Select **Settings** \> **Parameters**, and then select **(change)** next to **Parameter group**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image17.png)
+    ![](./media/img14.png)
+   
+8. Select **cartwise-pg**, and then select **Save**. Because the parameters are static, the cluster restarts automatically when you attach the group.
 
-1. Select **cartwise-pg**, and then select **Save**. Because the parameters are static, the cluster restarts automatically when you attach the group.
+    ![](./media/img15.png)
+   
+9. On the **Parameters** page, select **Refresh**, and then confirm that the parameter group is **cartwise-pg**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image18.png)
+    ![](./media/img16.png)
 
-1. On the **Parameters** page, select **Refresh**, and then confirm that the parameter group is **cartwise-pg**.
+10. Go to the **Overview** page, and then copy and save the **Read-Write endpoint** value. You use it in the exercises that follow.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image19.png)
-
-1. Go to the **Overview** page, and then copy and save the **Primary endpoint** value. You use it in the exercises that follow.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image20.png)
-
+    ![](./media/img9.png)
 
 ## Exercise 1: Create the CartWise database, extensions and data
 
@@ -157,11 +160,11 @@ In this task, you connect to the cluster from Visual Studio Code and create an e
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image21.png)
 
-1. Select **+ Add connection**.
+2. Select **+ Add connection**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image22.png)
 
-1. Enter the following connection details:
+3. Enter the following connection details:
 
     | **Setting** | **Suggested value** |
     |---|---|
@@ -174,17 +177,17 @@ In this task, you connect to the cluster from Visual Studio Code and create an e
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image23.png)
 
-1. Select **Test connection**. After the test succeeds, select **Save & Connect**.
+4. Select **Test connection**. After the test succeeds, select **Save & Connect**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image24.png)
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image25.png)
 
-1. Select **New Query**.
+5. Select **New Query**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image26.png)
 
-1. Enter the following command, and then select the **Play** button to run it:
+6. Enter the following command, and then select the **Play** button to run it:
 
     `CREATE DATABASE cartwise`
 
@@ -192,11 +195,11 @@ In this task, you connect to the cluster from Visual Studio Code and create an e
 
     Your new database is created.
 
-1. Select **Add a new connection** to create a connection that uses cartwise as its database.
+7. Select **Add a new connection** to create a connection that uses cartwise as its database.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image28.png)
 
-1. Enter the following details:
+8. Enter the following details:
 
     | **Setting** | **Suggested value** |
     |---|---|
@@ -204,14 +207,14 @@ In this task, you connect to the cluster from Visual Studio Code and create an e
     | Authentication Type | Password |
     | Admin username | +++cartwise+++ |
     | Admin password | +++Password@123!+++ |
-    | Database | cartwise |
+    | Connection Name | cartwise |
     | Server Group | Servers |
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image29.png)
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image30.png)
 
-1. Select **Test Connection**. After the test succeeds, select **Save & Connect**.
+9. Select **Test Connection**. After the test succeeds, select **Save & Connect**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image31.png)
 
@@ -226,7 +229,7 @@ In this task, you create four extensions in the cartwise database. Allow-listing
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image33.png)
 
-1. In a new query window that is connected to the **cartwise** database, run the following commands:
+2. In a new query window that is connected to the **cartwise** database, run the following commands:
 
     ```sql
     CREATE EXTENSION IF NOT EXISTS pg_trgm;
@@ -297,7 +300,7 @@ In this task, you create the retail schema and the five tables that hold product
 
 ### Task 4: Load sample data
 
-In this task, you load about 50 products, 5,000 orders and roughly 600 returns. This gives the search, JSONB and scheduling features real data to work with.
+In this task, you load about 50 products, 5,000 orders and roughly 550 or more returns. This gives the search, JSONB and scheduling features real data to work with.
 
 1. Run the following commands to load the sample data:
 
@@ -336,10 +339,11 @@ In this task, you load about 50 products, 5,000 orders and roughly 600 returns. 
            (SELECT count(*) FROM retail.orders)   AS orders,
            (SELECT count(*) FROM retail.returns)  AS returns;
     ```
-
+    **Note**: Output may vary.
+   
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image36.png)
 
-1. Verify that the result shows 50 products, 5,000 orders and about 600 returns.
+3. Verify that the result shows 50 products, 5,000 orders and about 500-600 returns(it may vary).
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image37.png)
 
@@ -366,7 +370,7 @@ Customers mistype product names, and pg_trgm compares strings by their three-let
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image38.png)
 
-1. Review the results. The top rows are the Wireless Headphones products, even though the search word is misspelled. The `<<->` operator measures word similarity distance, and the GiST index can serve this kind of nearest-match ordering.
+2. Review the results. The top rows are the Wireless Headphones products, even though the search word is misspelt. The **<<->** operator measures word similarity distance, and the GiST index can serve this kind of nearest-match ordering.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image39.png)
 
@@ -388,7 +392,7 @@ Return metadata is stored as JSONB, so each return can carry different attribute
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image40.png)
 
-1. Add a GIN index, and then use the containment operator to find damaged returns that arrived through the mobile channel:
+2. Add a GIN index, and then use the containment operator to find damaged returns that arrived through the mobile channel:
 
     ```sql
     CREATE INDEX idx_returns_metadata ON retail.returns USING gin (metadata jsonb_path_ops);
@@ -432,7 +436,7 @@ In this task, you create a stored procedure that rebuilds the returns summary ta
 
 ### Task 4: Schedule the refresh by using pg_cron
 
-pg_cron keeps its job tables in the default postgres database, and it can run a job in another database by using `cron.schedule_in_database`. In this task, you schedule the refresh procedure to run in the cartwise database, and then confirm that the scheduler, not you, ran it.
+pg_cron keeps its job tables in the default postgres database, and it can run a job in another database by using **cron.schedule_in_database**. In this task, you schedule the refresh procedure to run in the cartwise database, and then confirm that the scheduler, not you, ran it.
 
 1. Select the PostgreSQL connection in the Connections section, right-click it, and select Get Started → New Query.
 
@@ -440,7 +444,7 @@ pg_cron keeps its job tables in the default postgres database, and it can run a 
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image44.png)
 
-1. In a new query window that is connected to the **postgres** database, run the following commands:
+2. In a new query window that is connected to the **postgres** database, run the following commands:
 
     ```sql
     CREATE EXTENSION IF NOT EXISTS pg_cron;
@@ -459,9 +463,9 @@ pg_cron keeps its job tables in the default postgres database, and it can run a 
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image45.png)
 
-    **Troubleshooting:** If you get the error `can only create extension in database postgres` (with a detail about `cron.database_name`), you ran the statements while connected to the cartwise database. pg_cron works only from the postgres database. Run the statements in the **postgres** connection, and then switch back to the **cartwise** connection for the rest of the lab.
+    **Troubleshooting:** If you get the error **can only create extension in database postgres** (with a detail about **cron.database_name**), you ran the statements while connected to the cartwise database. pg_cron works only from the postgres database. Run the statements in the **postgres** connection, and then switch back to the **cartwise** connection for the rest of the lab.
 
-1. Wait about two minutes. In the **postgres** connection, run the following query:
+3. Wait about two minutes. In the **postgres** connection, run the following query:
 
     ```sql
     SELECT jobid, status, return_message, start_time, end_time
@@ -470,11 +474,11 @@ pg_cron keeps its job tables in the default postgres database, and it can run a 
     LIMIT 5;
     ```
 
-1. Switch back to the **cartwise** connection, and run the following query to confirm that the scheduler refreshed the stats:
+4. Switch back to the **cartwise** connection, and run the following query to confirm that the scheduler refreshed the stats:
 
     `SELECT max(refreshed_at) AS last_refresh, now() - max(refreshed_at) AS age FROM retail.return_stats;`
 
-    >[!Note] The fuzzy search finds headphones, `cron.job_run_details` shows successful runs, and the refresh timestamp is under two minutes old. Leave the job running.
+    >[!Note] The fuzzy search finds headphones, **cron.job_run_details** shows successful runs, and the refresh timestamp is under two minutes old. Leave the job running.
 
 
 ## Exercise 3: Approval rules and events in the database
@@ -553,7 +557,7 @@ Business rules that must never be bypassed belong next to the data. In this exer
       FOR EACH ROW WHEN (NEW.status = 'requested')
       EXECUTE FUNCTION retail.notify_return();
     ```
-    >[!Note] The `FOR UPDATE` row lock means that two managers who decide the same return at the same moment cannot both succeed. The second manager waits, then sees the new status and gets an error.
+    >[!Note] The **FOR UPDATE** row lock means that two managers who decide the same return at the same moment cannot both succeed. The second manager waits, then sees the new status and gets an error.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image46.png)
 
@@ -575,11 +579,11 @@ In this task, you create a high-value return and try to decide it twice. The sec
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image47.png)
 
-    >[!Note] The `return_id` in the result we will use this in the next step.
+    >[!Note] The **return_id** in the result we will use this in the next step. The value of return_id may vary for every execution. 
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image48.png)
 
-1. In the following commands, replace both instances of `<return-id>` with that value, and then run them:
+2. In the following commands, replace both instances of `<return-id>` with that value, and then run them:
 
     ```sql
     SELECT * FROM retail.decide_return(<return-id>, true, 'manager@cartwise.example');
@@ -589,7 +593,7 @@ In this task, you create a high-value return and try to decide it twice. The sec
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image49.png)
 
-1. The first call returns **approved**. The second call fails with a message that the return is already approved. Check the audit trail by running the following query:
+3. The first call returns **approved**. The second call fails with a message that the return is already approved. Check the audit trail by running the following query:
 
     `SELECT * FROM retail.ops_log ORDER BY log_id DESC LIMIT 3;`
 
@@ -613,7 +617,7 @@ In this task, you create a second return and expire it immediately by using a ze
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image51.png)
 
-1. Run the following command:
+2. Run the following command:
 
     `SELECT retail.expire_stale_returns(0);`
 
@@ -643,7 +647,7 @@ In this task, you schedule the expiry function so that it runs without anyone st
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image53.png)
 
-1. Verify that both scheduled jobs are listed:
+2. Verify that both scheduled jobs are listed:
 
     ```sql
     SELECT jobid, jobname, schedule, database
@@ -651,7 +655,7 @@ In this task, you schedule the expiry function so that it runs without anyone st
     ORDER BY jobid;
     ```
 
-    The query should list both the existing refresh job and the newly created `expire-stale-returns` job. The new job should show the schedule `*/5 * * * *` and the database `cartwise`.
+    The query should list both the existing refresh job and the newly created **expire-stale-returns** job. The new job should show the schedule `*/5 * * * *` and the database **cartwise**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image54.png)
 
@@ -670,7 +674,7 @@ In this task, you install the web framework, the web server and the PostgreSQL d
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image55.png)
 
-1. Run the following command to install packages:
+2. Run the following command to install packages:
 
     `pip install fastapi "uvicorn[standard]" "psycopg[binary,pool]"`
 
@@ -681,7 +685,7 @@ In this task, you install the web framework, the web server and the PostgreSQL d
 
 In this task, you store the connection details in environment variables so the API code doesn't contain credentials. The variables last only for the terminal window where you set them.
 
-1. In the terminal that you will use to run the API, run the following commands. Replace `<cluster-host-name>` with the primary endpoint that you saved in Exercise 0:
+1. In the terminal that you will use to run the API, run the following commands. Replace **<cluster-host-name>** with the primary endpoint that you saved in Exercise 0:
 
     ```powershell
     $env:PGHOST="<cluster-host-name>"
@@ -702,7 +706,7 @@ In this task, you create the API code. It exposes four endpoints: search product
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image59.png)
 
-1. In Visual Studio Code, create a new file named `returns_api.py`, and then add the following code:
+2. In Visual Studio Code, create a new file named `returns_api.py`, and then add the following code:
 
     ```python
     import os
@@ -783,7 +787,7 @@ In this task, you create the API code. It exposes four endpoints: search product
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image60.png)
 
-    >[!Note] Notice what the API does not contain: no approval logic. The rules live in `retail.decide_return`, so every client (this API, a batch job or a support tool) gets the same behavior.
+    >[!Note] Notice what the API does not contain: no approval logic. The rules live in **retail.decide_return**, so every client (this API, a batch job or a support tool) gets the same behaviour.
 
     >[!Note] Save this file in Documents.
 
@@ -803,11 +807,11 @@ In this task, you start the API and open the interactive test page that FastAPI 
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image62.png)
 
-1. Open a browser and go to +++http://127.0.0.1:8000/docs+++. FastAPI generates an interactive test page where you can call each endpoint by selecting **Try it out**.
+2. Open a browser and go to +++http://127.0.0.1:8000/docs+++. FastAPI generates an interactive test page where you can call each endpoint by selecting **Try it out**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image63.png)
 
-    >[!Note] If you open only `http://127.0.0.1:8000` (without `/docs`), the browser shows `{"detail":"Not Found"}`. This is normal and proves that the API is running. The API defines no page at the root address, so add `/docs` to the address.
+    >[!Note] If you open only `http://127.0.0.1:8000` (without **/docs**), the browser shows **{"detail":"Not Found"}**. This is normal and proves that the API is running. The API defines no page at the root address, so add **/docs** to the address.
 
 
 ### Task 5: Call the API
@@ -820,15 +824,15 @@ In this task, you call the four endpoints from the test page in the order a real
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image64.png)
 
-1. Select **Try it out** (top right of the expanded row).
+2. Select **Try it out** (top right of the expanded row).
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image65.png)
 
-1. In the **q** field, enter `headphnes`. Leave **limit** as 5.
+3. In the **q** field, enter `headphnes`. Leave **limit** as 5.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image66.png)
 
-1. Select **Execute**, and then scroll down to **Response body**. You should see Wireless Headphones products at the top, even though the word is misspelled.
+4. Select **Execute**, and then scroll down to **Response body**. You should see Wireless Headphones products at the top, even though the word is misspelt.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image67.png)
 
@@ -841,7 +845,7 @@ In this task, you call the four endpoints from the test page in the order a real
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image69.png)
 
-1. Replace the request body with the following:
+2. Replace the request body with the following:
 
     ```json
     {
@@ -852,7 +856,7 @@ In this task, you call the four endpoints from the test page in the order a real
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image70.png)
 
-1. Select **Execute**. Note the `return_id` in the response and the status **requested** we will use it in the next step.
+3. Select **Execute**. Note the **return_id** in the response and the status **requested** we will use it in the next step.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image71.png)
 
@@ -865,9 +869,9 @@ In this task, you call the four endpoints from the test page in the order a real
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image73.png)
 
-1. In the path field, enter your `return_id`.
+2. In the path field, enter your **return_id**.
 
-1. Use the following request body:
+3. Use the following request body:
 
     ```json
     {
@@ -878,13 +882,13 @@ In this task, you call the four endpoints from the test page in the order a real
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image74.png)
 
-1. Select **Execute**. The status should be **approved**.
+4. Select **Execute**. The status should be **approved**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image75.png)
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image76.png)
 
-1. Select **Execute** again. This time you should get a **409** response with a message that the return is already approved.
+5. Select **Execute** again. This time you should get a **409** response with a message that the return is already approved.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image77.png)
 
@@ -895,20 +899,19 @@ In this task, you call the four endpoints from the test page in the order a real
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image78.png)
 
-1. Enter the same `return_id`, and then select **Execute**. The status should be **approved**.
+2. Enter the same **return_id**, and then select **Execute**. The status should be **approved**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image79.png)
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image80.png)
 
-    >[!Note] If any call shows a 500 error, look at the PowerShell window that is running uvicorn. It prints the full error text, which usually points to a missing table or function from Exercises 1 to 3.
-
+    >[!Note] If any call shows a 500 error, look at the PowerShell window that is running uvicorn. It prints the full error text, which usually points to a missing table or function from Exercises 1 to 3. Also, the value of return_id may vary.
 
 ### Task 6: Receive events from the database
 
-The trigger from Exercise 3 sends a notification whenever a return is requested. In this task, you write a small listener that receives those notifications, the way a fulfillment or email service would.
+The trigger from Exercise 3 sends a notification whenever a return is requested. In this task, you write a small listener that receives those notifications, the way a fulfilment or email service would.
 
-1. Open a new terminal, Replace `<cluster-host-name>` with the primary endpoint that you saved in Exercise 0:
+1. Open a new terminal. Replace `<cluster-host-name>` with the primary endpoint that you saved in Exercise 0:
 
     ```powershell
     $env:PGHOST="<cluster-host-name>"
@@ -916,7 +919,7 @@ The trigger from Exercise 3 sends a notification whenever a return is requested.
     $env:PGPASSWORD="Password@123!"
     ```
 
-1. Create a new python file named as `listener.py`, and then add the following code:
+2. Create a new Python file named as `listener.py`, and then add the following code:
 
     ```python
     import os
@@ -934,23 +937,23 @@ The trigger from Exercise 3 sends a notification whenever a return is requested.
         print(f"New return requested: id={note.payload}")
     ```
 
-1. Run the listener:
+3. Run the listener:
 
     ```powershell
     cd documents
     python listener.py
     ```
 
-1. With the API still running in another terminal, create a return again by using **POST /returns** on the test page. The listener prints the new return ID within a second. This is how a fulfillment or email service can react to returns without polling the table.
+4. With the API still running in another terminal, create a return again by using **POST /returns** on the test page. The listener prints the new return ID within a second. This is how a fulfilment or email service can react to returns without polling the table.
 
 
 #### Create a return
 
-1. Expand **POST /returns**, and then select **Try it out**.
+1. Navigate back to the browser and expand **POST /returns**, and then select **Try it out**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image69.png)
 
-1. Replace the request body with the following:
+2. Replace the request body with the following:
 
     ```json
     {
@@ -961,7 +964,7 @@ The trigger from Exercise 3 sends a notification whenever a return is requested.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image70.png)
 
-1. Select **Execute**.
+3. Select **Execute**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image71.png)
 
