@@ -103,11 +103,11 @@ HorizonDB rejects *CREATE EXTENSION* unless the extension is listed in the azure
 
 1. In the Azure portal, open the cluster **finsecure-hdb-lab** and select **Settings > Parameters**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image17.png)
+    ![](./media/img13.png)
+    
+2. Select **+ Create Parameter group**.
 
-2. Next to **Parameter group**, select **(create)**.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image18.png)
+    ![](./media/img14.png)
 
 3. On the **Create a parameter group** page, enter the following values, then select **Next**.
 
@@ -122,9 +122,11 @@ HorizonDB rejects *CREATE EXTENSION* unless the extension is listed in the azure
 
     Select **Next.**
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image19.png)
+    ![](./media/img15.png)
 
-4. On the parameters page, filter for `azure.extensions` and from the parameter drop down select the following values:
+    ![](./media/img16.png)
+
+4. On the parameters page, filter for `azure.extensions` and from the parameter drop-down select the following values:
   
     - **azure_ai**
     - **vector**
@@ -149,7 +151,7 @@ HorizonDB rejects *CREATE EXTENSION* unless the extension is listed in the azure
     >Make sure the Resource group is selected, then select **Review + Create**.
     
     
-6. Select Got to resource -> open the HorizonDB cluster.
+6. Select Go to resource -> open the HorizonDB cluster.
 
     >[!Note] Deployment takes 4-5 mins to complete.
 
@@ -159,16 +161,16 @@ HorizonDB rejects *CREATE EXTENSION* unless the extension is listed in the azure
 
 7. Open **Settings > Parameters**, and select **(change)** next to **Parameter group**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image27.png)
+    ![](./media/img17.png)
 
-8. Select **finsecure-pg** and save.
+8. Select **finsecure-pg** and **save**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image28.png)
+    ![](./media/img18.png)
 
 9. The azure.extensions parameter is static, so the cluster restarts automatically when you attach the group.
 10. On the **Parameters** page, select **Refresh** and confirm that the parameter group is **finsecure-pg** and azure.extensions shows azure_ai, vector, and pg_diskann.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image29.png)
+    ![](./media/img19.png)
 
 
 ### Task 3: Configure AI models
@@ -179,7 +181,7 @@ In this task you deploy the models and record their details.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image30.png)
 
-2. On the left-hand side, under **All Models, Agents & Tools**, select **MS Foundry**.
+2. On the left-hand side, under **All Models, Agents & Tools**, select **Microsoft Foundry**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image31.png)
 
@@ -197,15 +199,15 @@ In this task you deploy the models and record their details.
     | Application insights         | Select **None**        |
     | Default Project Name | `project-@lab.LabInstance.Id`    |
 
-    Select Review+create.
+    Select **Review+create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image33.png)
+    ![](./media/img20.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image34.png)
+    ![](./media/img21.png)
 
 5. Select **Create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image35.png)
+    ![](./media/img22.png)
 
 6. Select **Go to resource**.
 
@@ -215,13 +217,13 @@ In this task you deploy the models and record their details.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image37.png)
 
-8. In the Use model section select view deployments.
+8. In the Use model section, select view deployments.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image38.png)
 
-9. Select **Deploy a base model**.
+9. Select **Deploy->Deploy a base model**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image39.png)
+    ![](./media/img23.png)
 
 10. Search `text-embedding` in the search bar. Then select **text-embedding-3-small** model.
 
@@ -229,15 +231,17 @@ In this task you deploy the models and record their details.
 
 11. Select **Deploy -> Custom settings**. Keep **Deployment type** as **Global Standard**, set **Tokens per Minute Rate Limit** to `250000`, and then select **Deploy**.
 
-    >[!Alert] Do not use **Default settings**. Default settings requests more capacity than the lab policy allows, and the deployment fails with `RequestDisallowedByPolicy`. Select **Custom settings** and keep **Tokens per Minute Rate Limit** at `250000` or lower.
+    >[!Alert] Do not use **Default settings**. Default settings request more capacity than the lab policy allows, and the deployment fails with `RequestDisallowedByPolicy`. Select **Custom settings** and keep **Tokens per Minute Rate Limit** at `250000` or lower.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image41.png)
+    ![](./media/img24.png)
 
-12. Save the value of Endpoint and key in the notepad you will use them in the upcoming tasks.
+    ![](./media/img25.png)
+
+12. Save the values of Endpoint and key in the notepad we will use them in the upcoming tasks.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image42.png)
 
-13. Now deploy chat model. Select **Deploy a base model**.
+13. Now deploy the chat model. Select **Deploy a base model**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image43.png)
 
@@ -247,28 +251,28 @@ In this task you deploy the models and record their details.
 
 15. Select **Deploy -> Custom settings**. Keep **Deployment type** as **Global Standard**, set **Tokens per Minute Rate Limit** to `250000`, and then select **Deploy**.
 
-    >[!Alert] Do not use **Default settings**. Default settings requests more capacity than the lab policy allows, and the deployment fails with `RequestDisallowedByPolicy`. Select **Custom settings** and keep **Tokens per Minute Rate Limit** at `250000` or lower.
+    >[!Alert] Do not use **Default settings**. Default settings request more capacity than the lab policy allows, and the deployment fails with `RequestDisallowedByPolicy`. Select **Custom settings** and keep **Tokens per Minute Rate Limit** at `250000` or lower.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image45.png)
+    ![](./media/img26.png)
 
-16. Save the Endpoint and key values in the notepad we will use them in the upcoming task.
+    ![](./media/img27.png)
+
+16. Save the Endpoint and key values in the notepad; we will use them in the upcoming task.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image46.png)
 
     >[!Knowledge] Optional: Choose an alias for each model. This lab uses **my-embedding** for the embedding model and **my-gpt** for the chat model.
-    >
-    >In Option B, every AI function call in Exercises 2 and 4 must pass your alias. The lab shows both variants.
-
-
+    
+    
 ## Exercise 1: Prepare the Fraud Intelligence Database
 
 In this exercise, you will connect to your HorizonDB cluster, create a dedicated database, enable the required extensions, and register your Foundry models using custom aliases. You will then create the FinSecure fraud intelligence schema and populate it with synthetic banking transactions and known fraud patterns.
 
 ### Task 1: Create the lab database
 
-1. Open Visual Studio code and navigate to PostgreSQL extension.
+1. Open Visual Studio code and navigate to the PostgreSQL extension.
 
-    >[!Note] If the PostgresSQL extension is not available in the VS code go to extensions->search for PostgresSQL->select install.
+    >[!Note] If the PostgreSQL extension is not available in the VS code go to extensions->search for PostgreSQL -> select install.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image47.png)
 
@@ -863,9 +867,16 @@ You have reviewed the fraud intelligence results and can compare the assigned ri
 
 In this exercise, you will delete the Azure resources created for the lab to avoid ongoing charges after completing the fraud detection workflow.
 
-1. In the Azure portal, open **HorizonDB-RG**.
+1. In the Azure portal, open **Resource Group->HorizonDB-RG**.
 2. Select all the resources except Foundry and Foundry project because we are going to use them in the next lab. Then select the **three-dot (...)** menu and choose **Delete**.
-3. Enter delete to confirm, then select **Delete**.
+   
+   ![](./media/img28.png)
+   
+3. Enter **delete** to confirm, then select **Delete**.
+   
+   ![](./media/img29.png)
+   
+   ![](./media/img30.png)
 
 
 ## Summary
