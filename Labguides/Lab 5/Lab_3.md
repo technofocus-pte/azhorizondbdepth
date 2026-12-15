@@ -138,7 +138,7 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
 
 4. Find the `azure.extensions` parameter and enable the following extensions:
 
-    `azure_ai, vector, pg_diskann, pg_textsearch`
+    **azure_ai, vector, pg_diskann, pg_textsearch**
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image17.png)
 
@@ -152,7 +152,7 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
 
 5. Find `shared_preload_libraries` and enable:
 
-    `pg_textsearch`
+    **pg_textsearch**
 
 6. Select **Create**.
 
@@ -172,7 +172,7 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
 
 10. The `azure.extensions` parameter is static, so attaching the parameter group triggers a cluster restart. Wait for the operation to finish.
 
-    On the **Parameters** page, select **Refresh** and confirm that the parameter group is `media-pg-@lab.LabInstance.Id` and `azure.extensions` includes `azure_ai, vector, pg_diskann, and pg_textsearch`
+    On the **Parameters** page, select **Refresh** and confirm that the parameter group is **media-pg-@lab.LabInstance.Id** and **azure.extensions** includes **azure_ai, vector, pg_diskann, and pg_textsearch**
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image25.png)
 
@@ -183,9 +183,9 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
 
 The search solution needs an embedding model to convert catalog descriptions and viewer queries into vectors. These vectors allow HorizonDB to retrieve records based on semantic similarity rather than relying exclusively on matching words.
 
-1. Reuse the embedding deployment from Lab 2 in Microsoft Foundry, such as `text-embedding-3-small`, which produces 1,536-dimensional embeddings.
+1. Reuse the embedding deployment from Lab 2 in Microsoft Foundry, such as **text-embedding-3-small**, which produces 1,536-dimensional embeddings.
 
-2. Navigate to Foundry resource->Go to Foundry Portal to record the following deployment details for use in the subsequent tasks:
+2. Navigate to **Foundry resource->Go to Foundry Portal** to record the following deployment details for use in the subsequent tasks:
 
     - Endpoint URL
     - API key
@@ -332,7 +332,7 @@ Register the embedding deployment from Task 3 in the model registry. The registe
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image41.png)
 
-    >[!Note] The registered model must support embedding generation and produce vectors compatible with the catalog's `vector(1536)` column. Confirm the deployment configuration before proceeding.
+    >[!Note] The registered model must support embedding generation and produce vectors compatible with the catalog's vector(1536) column. Confirm the deployment configuration before proceeding.
 
 
 ## Exercise 1: Build semantic and hybrid search over the media catalog
@@ -347,7 +347,7 @@ The objective is to understand how lexical matching and semantic similarity cont
 
 Create the schema and table that will store the StreamNova media catalog.
 
-1. Open a new SQL query window connected to `streamnova_lab`.
+1. Open a new SQL query window connected to **streamnova_lab**.
 
 2. Run the following SQL:
 
@@ -366,7 +366,7 @@ Create the schema and table that will store the StreamNova media catalog.
     );
     ```
 
-    The `search_text` column will combine the title, genre, and synopsis into one searchable field for keyword ranking. The `embedding` column will store the vector representation used for semantic search.
+    The **search_text** column will combine the title, genre, and synopsis into one searchable field for keyword ranking. The **embedding** column will store the vector representation used for semantic search.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image42.png)
 
@@ -519,7 +519,7 @@ In this task, you will use BM25 keyword search to retrieve titles from the Strea
 
 #### Query 1: Search for an exact term
 
-Search for titles matching the term `Falcon`.
+Search for titles matching the term **Falcon**.
 
 1. Run the following query:
 
@@ -540,7 +540,7 @@ Search for titles matching the term `Falcon`.
 
 #### Query 2: Search using a related keyword
 
-Search for titles using the keyword `robbery`.
+Search for titles using the keyword **robbery**.
 
 1. Run the following query:
 
@@ -590,7 +590,7 @@ Unlike keyword retrieval, semantic search can identify conceptual relationships 
     LIMIT 5;
     ```
 
-    **Expected result:** `Ironclad Heist` should be a strong candidate because its synopsis describes a robbery of a high-security vault. Other relevant results may also appear. Exact ranking and similarity scores depend on the embedding model.
+    **Expected result:** **Ironclad Heist** should be a strong candidate because its synopsis describes a robbery of a high-security vault. Other relevant results may also appear. Exact ranking and similarity scores depend on the embedding model.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image52.png)
 
@@ -601,7 +601,7 @@ In this task, you will combine keyword and semantic retrieval to produce a singl
 
 Reciprocal Rank Fusion (RRF) combines the positions of results in multiple ranked lists without comparing their raw scores directly. This helps combine BM25 and vector rankings even though their scoring methods differ.
 
-1. Run the following query to retrieve and combine the top BM25 and vector search results for the query `Harbor family drama`.
+1. Run the following query to retrieve and combine the top BM25 and vector search results for the query **Harbor family drama**.
 
     ```
     WITH query_embedding AS (
@@ -662,7 +662,7 @@ Reciprocal Rank Fusion (RRF) combines the positions of results in multiple ranke
     LIMIT 5;
     ```
 
-    **Expected result:** The query returns up to five titles ranked by their combined BM25 and vector rankings. `Harbor Lights` may rank highly because its title contains Harbor and its content may be semantically related to a family drama. Other titles may appear depending on the catalog content, embedding model, and individual rankings.
+    **Expected result:** The query returns up to five titles ranked by their combined BM25 and vector rankings. **Harbor Lights** may rank highly because its title contains Harbor and its content may be semantically related to a family drama. Other titles may appear depending on the catalog content, embedding model, and individual rankings.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image53.png)
 
@@ -683,7 +683,7 @@ Evaluate how keyword and semantic search respond to different wording for a spac
 
 #### Query 1: Run a keyword search
 
-1. Run the following keyword query for the phrase `space station`:
+1. Run the following keyword query for the phrase **space station**:
 
     ```
     SELECT
@@ -734,7 +734,7 @@ Evaluate how keyword and semantic search respond to different wording for a spac
     LIMIT 5;
     ```
 
-    **Expected result:** The keyword search ranks titles based on lexical relevance to `space station`. The semantic search ranks titles by vector similarity to `a crew trying to survive in orbit`, potentially finding conceptually related titles that use different wording.
+    **Expected result:** The keyword search ranks titles based on lexical relevance to **space station**. The semantic search ranks titles by vector similarity to **a crew trying to survive in orbit**, potentially finding conceptually related titles that use different wording.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image55.png)
 
@@ -767,7 +767,7 @@ A viewer wants to discover comedy series. Use a BM25 keyword query and filter th
     LIMIT 5;
     ```
 
-    **Expected result:** Matching comedy series may be returned, such as `Laugh Track` and `The Bakery Cup`, if they match the keyword query and satisfy both metadata filters.
+    **Expected result:** Matching comedy series may be returned, such as **Laugh Track** and **The Bakery Cup**, if they match the keyword query and satisfy both metadata filters.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image56.png)
 
@@ -820,7 +820,7 @@ A viewer wants a family-friendly movie described as "a heartwarming journey with
     LIMIT 5;
     ```
 
-    **Expected result:** `Road Trip with Grandma` is the expected relevant title if its catalog record has the specified metadata and its embedding ranks it among the top results. The query returns up to five matching movies in the Family genre, ordered by vector similarity.
+    **Expected result:** **Road Trip with Grandma** is the expected relevant title if its catalog record has the specified metadata and its embedding ranks it among the top results. The query returns up to five matching movies in the Family genre, ordered by vector similarity.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image58.png)
 
