@@ -168,7 +168,7 @@ In this task, you connect to the cluster from Visual Studio Code and create an e
 
     | **Setting** | **Suggested value** |
     |---|---|
-    | Server name | The primary endpoint that you saved in Exercise 0, Task 2, step 10 |
+    | Server name | The Read-Write endpoint that you saved in Exercise 0, Task 2, step 10 |
     | Authentication Type | Password |
     | Admin username | +++cartwise+++ |
     | Admin password | +++Password@123!+++ |
@@ -203,7 +203,7 @@ In this task, you connect to the cluster from Visual Studio Code and create an e
 
     | **Setting** | **Suggested value** |
     |---|---|
-    | Server name | The primary endpoint that you saved in Exercise 0, Task 2, step 10 |
+    | Server name | The Read-Write endpoint that you saved in Exercise 0, Task 2, step 10 |
     | Authentication Type | Password |
     | Admin username | +++cartwise+++ |
     | Admin password | +++Password@123!+++ |
@@ -343,7 +343,7 @@ In this task, you load about 50 products, 5,000 orders and roughly 550 or more r
    
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image36.png)
 
-3. Verify that the result shows 50 products, 5,000 orders and about 500-600 returns(it may vary).
+2. Verify that the result shows 50 products, 5,000 orders and about 500-600 returns(it may vary).
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%207/media/image37.png)
 
