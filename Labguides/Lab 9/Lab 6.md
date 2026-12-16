@@ -34,8 +34,7 @@ After you complete this lab, you will be able to:
 
 - Run an application as a restricted role instead of the administrator.
 
-> [!Note]
-> This lab reuses the cluster, the **cartwise-pg** parameter group, the cartwise database and the retail schema from Lab 7. You do not deploy a new cluster. Because the cluster uses a custom parameter group, you change every parameter in this lab in **cartwise-pg**, not on the cluster itself.
+**Note**: This lab reuses the cluster, the **cartwise-pg** parameter group, the cartwise database and the retail schema from Lab 7. You do not deploy a new cluster. Because the cluster uses a custom parameter group, you change every parameter in this lab in **cartwise-pg**, not on the cluster itself.
 
 ## Exercise 0: Verify the shared cluster
 
@@ -81,7 +80,7 @@ Network controls decide which clients can reach the cluster before any login is 
 
 3. Review the firewall rules. You should see the rule for your client IP address, and the option **Allow public access from any Azure service within Azure to this cluster** is selected. You selected it in Lab 7.
 
-> [!Important] The Azure services option creates a firewall rule whose start and end IP addresses are both 0.0.0.0. That rule allows connections from IP addresses allocated to any Azure service or asset, including the subscriptions of other customers. It is the first finding in the security review.
+   **Note**: The Azure services option creates a firewall rule whose start and end IP addresses are both 0.0.0.0. That rule allows connections from IP addresses allocated to any Azure service or asset, including the subscriptions of other customers. It is the first finding in the security review.
 
    ![](media/image6.png)
 
@@ -119,7 +118,7 @@ Network controls decide which clients can reach the cluster before any login is 
    
    ![](media/img5.png)
    
-A new connection confirms that your workstation can still reach the cluster through its permitted firewall rule.
+   A new connection confirms that your workstation can still reach the cluster through its permitted firewall rule.
 
 **Checkpoint:** The broad Azure services rule has been removed, and your workstation can still connect.
 
@@ -209,7 +208,7 @@ The returns API and the returns managers must not use the administrator login. I
 
    The first command stops roles from connecting to the database unless you grant access on purpose. The next two commands close the public and retail schemas to everyone you have not named. The last three commands stop every role from running your business functions, because functions are executable by PUBLIC by default.
 
-> [!Note] Newer PostgreSQL versions already withhold CREATE on the public schema. Running the statement keeps the intent explicit. The pg_cron jobs from Lab 7 run as cartwise, which owns the objects, so they are not affected.
+   **Note**: Newer PostgreSQL versions already withhold CREATE on the public schema. Running the statement keeps the intent explicit. The pg_cron jobs from Lab 7 run as cartwise, which owns the objects, so they are not affected.
 
    ![](media/image17.png)
 
@@ -229,7 +228,7 @@ A group role holds the permissions, and each person gets a login that belongs to
    CREATE ROLE returns_api LOGIN PASSWORD 'Api@Pass123!';
    ```
 
-   maya and omar are two regional returns managers. Because password_encryption is now SCRAM-SHA-256, these passwords are stored as SCRAM hashes from the start. The lab passwords are shown for convenience. Use strong, unique secrets in production.
+   Maya and Omar are two regional returns managers. Because password_encryption is now SCRAM-SHA-256, these passwords are stored as SCRAM hashes from the start. The lab passwords are shown for convenience. Use strong, unique secrets in production.
 
    ![](media/image18.png)
 
@@ -272,8 +271,6 @@ Managers and the API need to decide returns, and nothing more. The API additiona
 
    ![](media/image20.png)
 
-   **Expected result:** SELECT for both roles, and INSERT for returns_api only. Column-level grants appear in information_schema.column_privileges.
-
 ## Exercise 5: Row-level security and a least-privilege API
 
 Permissions decide which tables a role can use, but not which rows. In this exercise, you assign returns to managers, use row-level security (RLS) so each manager sees only their own, and run the Lab 7 API as the restricted returns_api role.
@@ -309,7 +306,7 @@ Permissions decide which tables a role can use, but not which rows. In this exer
    RETURNING return_id, assigned_to;
    ```
 
-   > [!Note] The expiry job from Lab 7 expires requests that wait more than 10 minutes. If a decision later fails with already expired, run these two inserts again and use the new IDs.
+   **Note**: The expiry job from Lab 7 expires requests that wait more than 10 minutes. If a decision later fails with already expired, run these two inserts again and use the new IDs.
 
    ![](media/image22.png)
 
@@ -394,7 +391,7 @@ Permissions decide which tables a role can use, but not which rows. In this exer
 
    **Expected result:** both managers appear with all of their returns, and the audit log shows the decision that Maya made. The same query returns a different answer for each user, and the application code did not change. The administrator is the table owner, so the policy does not filter it.
 
-   > [!Note] The p_approver value in decide_return is free text, so a manager could type someone else's name. A stricter version of the function would record current_user instead. This is a good follow-up improvement for production.
+   **Note**: The p_approver value in decide_return is free text, so a manager could type someone else's name. A stricter version of the function would record current_user instead. This is a good follow-up improvement for production.
 
    ![](media/image27.png)
 
