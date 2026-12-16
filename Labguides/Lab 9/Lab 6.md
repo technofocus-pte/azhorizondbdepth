@@ -48,7 +48,7 @@ In this exercise, you confirm that the Lab 7 environment is available and look a
 2. If the Lab 7 returns API or the listener is still running in a terminal, select the terminal and press **Ctrl+C** to stop it. You restart the API later in this lab.
 
 3. Open a new query window and run the following queries one at a time:
-
+   
    ```sql
    SELECT current_user, current_database();
 
@@ -85,74 +85,90 @@ Network controls decide which clients can reach the cluster before any login is 
 
    ![](media/image6.png)
 
-### Task 2: Remove the broad rule
+### Task 2: Remove the broad firewall rule
 
-1. Clear **Allow public access from any Azure service within Azure to this cluster**. And then select **Save**.
+1. Navigate to the **Public access** tab and clear **Allow public access from any Azure service within Azure to this cluster**. And then select **Save**.
 
    ![](media/image7.png)
 
-2. In Visual Studio Code, run `SELECT 1;` in the cartwise query window to confirm that your own access still works.
+   **Note**: Do not remove your current client IP rule. You need it to reconnect to the database and complete the remaining exercises.
 
-   ![](media/image8.png)
-
-**Expected result:** a single firewall rule for your client IP address and no 0.0.0.0 rule.
-
-> [!Note]
-> Your Lab 7 API and listener run on your own computer, so they connect from your client IP address and keep working. A production service that runs in Azure should connect through a private endpoint instead of a public firewall rule.
-
-**Checkpoint:** Only an approved IP address can reach the public endpoint. Private endpoints use Azure Private Link to keep traffic on the Microsoft backbone network. Creating a private endpoint does not turn off public access. To allow only private connections, set the cluster's public access setting to **Disabled** after the private endpoint works. Each private endpoint reaches one endpoint only, so the read-only endpoint needs its own.
-
-## Exercise 2: Encrypt data in transit
-
-TLS protects data between the client and the cluster. In this exercise, you confirm that every connection is encrypted, and then require the newest protocol version.
-
-### Task 1: Verify that TLS is enforced
-
-1. Run the following query to see the TLS version and cipher that protect your session:
-
+2. Navigate to Visual Studio Code and disconnect the existing PostgreSQL connection.
+   ![](media/img1.png)
+   
+3. Create a new connection using the following cluster endpoint and administrator credentials:
+     | **Setting** | **Suggested value** |
+    |---|---|
+    | Server name | Navigate to the Cluster->In the overview, page select Read-Write endpoint |
+    | Authentication Type | Password |
+    | Admin username | +++cartwise+++ |
+    | Admin password | +++Password@123!+++ |
+    | Connection Name | +++cartwise1+++ |
+    | Server Group | Servers |
+    Select **Test Connection** and then select **Save and Connect**
+   
+    ![](media/img2.png)
+   
+    ![](media/img3.png)
+   
+4. Select **New Query** and then run the following command:
    ```sql
-   SELECT version, cipher, bits
-   FROM pg_stat_ssl
-   WHERE pid = pg_backend_pid();
+   SELECT 1 AS connection_test;
    ```
+   ![](media/img4.png)
+   
+   ![](media/img5.png)
+   
+A new connection confirms that your workstation can still reach the cluster through its permitted firewall rule.
 
-   **Expected result:** one row that shows TLSv1.2 or TLSv1.3. Record the version.
+**Checkpoint:** The broad Azure services rule has been removed, and your workstation can still connect.
 
-> [!Note] and listener already request encryption, because their connection settings include sslmode=require.
+## Exercise 2: Enforce TLS 1.3
 
-### Task 2: Require TLS 1.3
+Azure HorizonDB requires encrypted client connections. In this exercise, you configure the cluster to require TLS 1.3 and verify the protocol used by your database session.
 
-Azure HorizonDB supports TLS 1.2 and TLS 1.3, and it rejects TLS 1.0 and 1.1. If all of your clients support TLS 1.3, set it as the minimum version.
+### Task 1: Configure the minimum TLS version
 
-1. In the Azure portal, open your cluster. Under **Settings**, select **Parameters**, and confirm that the parameter group is **cartwise-pg**.
+1. Navigate back to the Azure portal and open the parameter group.
+   
+   ![](media/img6.png)
+   
+2. Select **Parameters** from the left navigation and then search for the parameter: `ssl_min_protocol_version`. Set its value to **TLSv1.3**.
 
-2. Open the **cartwise-pg** parameter group, search for ssl_min_protocol_version, set the value to **TLSv1.3**, and then select **Save**.
+   ![](media/img7.png)
+   
+3. Select Save(twice) to save the changes.
+   **Note**: If you get a pop-up, select OK.
+   
+   ![](media/img8.png)
+   
+4. Wait for a few minutes to complete the deployment.
 
-   ![](media/image9.png)
+   ![](media/img9.png)
+   
+### Task 2: Verify the TLS configuration
+1. Once the deployment completes successfully. Navigate back to Visual Studio Code.
 
-   ![](media/image10.png)
+   ![](media/img11.png)
+   
+3. Refresh the cartwise database connection.
 
-   ![](media/image11.png)
-
-3. In Visual Studio Code, disconnect and reconnect the cartwise connection so that you start a new session, and then run the following queries:
-
+   ![](media/img12.png)
+   
+5. Run the following commands:
    ```sql
+   SHOW ssl;
    SHOW ssl_min_protocol_version;
-
-   SELECT version, cipher, bits
-   FROM pg_stat_ssl
-   WHERE pid = pg_backend_pid();
    ```
+   ![](media/img13.png)
+   
+**Checkpoint:** The database connection is encrypted and uses TLS 1.3.
 
-   **Expected result:** TLSv1.3 for both queries.
+## Exercise 3: Configure SCRAM-SHA-256 authentication
 
-   ![](media/image12.png)
+Password authentication protects database accounts. SCRAM-SHA-256 provides stronger password authentication than MD5. In this exercise, you verify password encryption and update the passwords
 
-## Exercise 3: Move password authentication to SCRAM-SHA-256
-
-SCRAM is a challenge-response protocol that prevents password sniffing and stores passwords as hashes. In this exercise, you turn on SCRAM and make sure the existing administrator password is stored the new way. You enforce SCRAM only at the end of the lab, after every login has been verified.
-
-### Task 1: Check the current state
+### Task 1: Verify password encryption
 
 1. In the cartwise query window, run the following queries:
 
@@ -162,33 +178,7 @@ SCRAM is a challenge-response protocol that prevents password sniffing and store
 
    ![](media/image13.png)
 
-2. Record the values. If the administrator shows **MD5**, its password was stored before SCRAM was turned on.
-
-### Task 2: Turn on SCRAM
-
-1. In the Azure portal, open the **cartwise-pg** parameter group.
-
-2. Search for password_encryption, set the value to **SCRAM-SHA-256**, and then select **Save**.
-
-   ![](media/image14.png)
-
-3. Search for scram to find the parameter that lists the accepted password authentication methods. In some versions of the portal it is named azure.accepted_password_auth_method. Make sure **SCRAM-SHA-256** is selected, keep the existing methods selected for now, and then select **Save**.
-
-> [!Important] If you select only SCRAM-SHA-256 now, any login whose password is stored as MD5 cannot connect. Enforce SCRAM only after you update all passwords and verify them (Exercise 6). These settings are dynamic and do not require a restart.
-
-4. In the cartwise query window, run the following query:
-
-   ```sql
-   SHOW password_encryption;
-   ```
-
-   ![](media/image15.png)
-
-   **Expected result:** scram-sha-256.
-
-### Task 3: Rehash the administrator password
-
-A password keeps the format it had when it was set, so you set it again.
+### Task 2: Update the lab login password
 
 1. Run the following commands. The password is the same as before, so the connections you already have keep working:
 
@@ -198,9 +188,6 @@ A password keeps the format it had when it was set, so you set it again.
 
    ![](media/image16.png)
 
-   **Expected result:** cartwise shows **SCRAM-256**.
-
-> [!Note] If the password change fails or the administrator still shows MD5, use **Reset password** on the cluster **Overview** page in the Azure portal.
 
 ## Exercise 4: Roles and least privilege
 
