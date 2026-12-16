@@ -309,7 +309,7 @@ Permissions decide which tables a role can use, but not which rows. In this exer
    RETURNING return_id, assigned_to;
    ```
 
-> [!Note] The expiry job from Lab 7 expires requests that wait more than 10 minutes. If a decision later fails with already expired, run these two inserts again and use the new IDs.
+   > [!Note] The expiry job from Lab 7 expires requests that wait more than 10 minutes. If a decision later fails with already expired, run these two inserts again and use the new IDs.
 
    ![](media/image22.png)
 
@@ -394,7 +394,7 @@ Permissions decide which tables a role can use, but not which rows. In this exer
 
    **Expected result:** both managers appear with all of their returns, and the audit log shows the decision that Maya made. The same query returns a different answer for each user, and the application code did not change. The administrator is the table owner, so the policy does not filter it.
 
-> [!Note] The p_approver value in decide_return is free text, so a manager could type someone else's name. A stricter version of the function would record current_user instead. This is a good follow-up improvement for production.
+   > [!Note] The p_approver value in decide_return is free text, so a manager could type someone else's name. A stricter version of the function would record current_user instead. This is a good follow-up improvement for production.
 
    ![](media/image27.png)
 
@@ -402,4 +402,4 @@ Permissions decide which tables a role can use, but not which rows. In this exer
 
 ## Summary
 
-In this lab, you hardened the CartWise returns platform on Azure HorizonDB layer by layer, following the Zero Trust principles. You removed the firewall rule that accepted any Azure service, confirmed that every connection is encrypted and required TLS 1.3. You moved password authentication to SCRAM-SHA-256, replaced administrator access with least-privilege roles and revoked default public privileges. You used row-level security so each returns manager sees and decides only their own returns, and you ran the Lab 7 API as a restricted role with no change to its code. Finally, you enforced SCRAM only after verifying every login.
+In this lab, you secured the CartWise returns platform on Azure HorizonDB by applying Zero Trust security principles. You restricted network access, enforced TLS 1.3 encryption, configured SCRAM-SHA-256 authentication, and replaced shared administrator access with dedicated least-privilege roles. You also implemented row-level security (RLS) to ensure that returns managers can access and manage only their assigned returns. Finally, you verified that restricted users and the application operate with only the permissions they need. These changes strengthen database security by limiting unnecessary access, protecting data in transit, and enforcing access controls at the database level.
