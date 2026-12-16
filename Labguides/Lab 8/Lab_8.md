@@ -28,7 +28,7 @@ In this exercise, you confirm that the cartwise database from Lab 7 is available
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image1.png)
 
-1. Open a new query window and run the following queries one at a time:
+2. Open a new query window and run the following queries one at a time:
 
     ```sql
     SELECT current_database();
@@ -41,9 +41,9 @@ In this exercise, you confirm that the cartwise database from Lab 7 is available
            (SELECT count(*) FROM retail.returns) AS returns;
     ```
 
-1. Review the results. Confirm that the database meets all of the following conditions:
+3. Review the results. Confirm that the database meets all of the following conditions:
 
-    - The `shared_preload_libraries` value includes **pg_cron** and **pg_stat_statements**.
+    - The shared_preload_libraries value includes **pg_cron** and **pg_stat_statements**.
     - The extension list includes **pg_stat_statements**, **pg_buffercache** and **pgstattuple**.
     - The orders and returns tables both contain rows.
 
@@ -85,7 +85,7 @@ In this task, you create the order_events table and fill it with one million sam
 
     >[!Note] The load can take up to a minute on 2 vCores. Wait for all statements to finish before you continue.
 
-1. Verify that the row count is 1,000,000 and note the table size.
+2. Verify that the row count is 1,000,000 and note the table size.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image3.png)
 
@@ -100,7 +100,7 @@ In this task, you create a small Python script that behaves like the CartWise ap
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image5.png)
 
-1. Enter the following code in the empty file, and then save it as `workload.py` in **documents folder**:
+2. Enter the following code in the empty file, and then save it as `workload.py` in **documents folder**:
 
     ```python
     import os, random, time
@@ -144,17 +144,17 @@ In this task, you clear the query statistics so that your baseline contains only
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image7.png)
 
-1. Select three dots(…)-\>Terminal-\>new terminal.
+2. Select three dots(…)-\>Terminal-\>new terminal.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image8.png)
 
-1. In the terminal, navigate to the folder that contains the file.
+3. In the terminal, navigate to the folder that contains the file.
 
     `cd documents`
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image9.png)
 
-1. Set the connection details for the HorizonDB cluster by running the following commands:
+4. Set the connection details for the HorizonDB cluster by running the following commands:
 
     ```powershell
     $env:PGHOST:"<cluster-primary-endpoint>"
@@ -162,17 +162,17 @@ In this task, you clear the query statistics so that your baseline contains only
     $env:PGPASSWORD="Password@123!"
     ```
 
-    >[!Note] Replace `<cluster-primary-endpoint>` with the primary endpoint of your HorizonDB cluster. You can find it on the cluster **Overview** page in the Azure portal.
+    >[!Note] Replace **<Read-Write-endpoint>** with the Read-Write endpoint of your HorizonDB cluster. You can find it on the cluster **Overview** page in the Azure portal.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image10.png)
 
-1. Run the workload by using the following command:
+5. Run the workload by using the following command:
 
     `python workload.py`
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image11.png)
 
-1. Wait for the script to print the **Done in** message, and then note the milliseconds per iteration. This is your baseline.
+6. Wait for the script to print the **Done in** message, and then note the milliseconds per iteration. This is your baseline.
 
 
 ## Exercise 2: Azure Monitor metrics and an alert
@@ -185,21 +185,21 @@ In this task, you create four metric charts: CPU, memory, connections and storag
 
 1. In the Azure portal, open your HorizonDB cluster: **cartwise-hdb-lab**.
 
-1. In the left pane, under **Monitoring**, select **Metrics**.
+2. In the left pane, under **Monitoring**, select **Metrics**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image12.png)
 
-1. Select **Local Time**, set **Time range** to **Last 30 minutes**, and then select **Apply**.
+3. Select **Local Time**, set **Time range** to **Last 30 minutes**, and then select **Apply**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image13.png)
 
-1. To add a chart for CPU, open the **Metric** drop-down list on the default chart, and then select **CPU utilization**.
+4. To add a chart for CPU, open the **Metric** drop-down list on the default chart, and then select **CPU utilization**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image14.png)
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image15.png)
 
-1. Select **+ New chart** to add a chart for memory. In the **Metric** drop-down list, browse to and select the memory metric.
+5. Select **+ New chart** to add a chart for memory. In the **Metric** drop-down list, browse to and select **memory utilization**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image16.png)
 
@@ -207,7 +207,7 @@ In this task, you create four metric charts: CPU, memory, connections and storag
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image18.png)
 
-1. Select **+ New chart** again to add a chart for connections. In the **Metric** drop-down list, browse to and select **Active connections**.
+6. Select **+ New chart** again to add a chart for connections. In the **Metric** drop-down list, browse to and select **Active connections**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image19.png)
 
@@ -215,7 +215,7 @@ In this task, you create four metric charts: CPU, memory, connections and storag
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image21.png)
 
-1. Select **+ New chart** again to add a chart for storage. In the **Metric** drop-down list, browse to and select **Storage used**.
+7. Select **+ New chart** again to add a chart for storage. In the **Metric** drop-down list, browse to and select **Storage used**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image22.png)
 
@@ -223,7 +223,7 @@ In this task, you create four metric charts: CPU, memory, connections and storag
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image24.png)
 
-1. Return to Visual Studio Code, run `python workload.py` again, and then switch back to the Azure portal. Observe how the charts react while the workload runs.
+8. Return to Visual Studio Code, run `python workload.py` again, and then switch back to the Azure portal. Observe how the charts react while the workload runs.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image25.png)
 
@@ -246,17 +246,21 @@ In this task, you use the Logs experience to see whether recent connection probl
 
     >[!Note] Close any pop-up windows that appear.
 
-1. In the query assistant box, enter the following prompt, and then press **Enter**:
+2. Select **observability Agent**.
+
+   ![](./media/img1.png)
+   
+3. In the query assistant box, enter/select the following prompt, and then press **Enter**:
 
     `Show recent errors`
 
     >[!Note] Or you can select from the existing prompt.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image30.png)
+    ![](./media/img2.png)
 
-1. Review the summary. It shows how many connections failed or succeeded.
+4. Review the summary. It shows how many connections failed or succeeded.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image31.png)
+    ![](./media/img3.png)
 
     >[!Note] The output is generated by AI, so it can vary from run to run.
 
@@ -269,17 +273,17 @@ In this task, you create an alert that emails the on-call engineer when CPU stay
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image32.png)
 
-1. On the **Condition** tab, open the **Signal name** drop-down list, and then select **See all signals**.
+2. On the **Condition** tab, open the **Signal name** drop-down list, and then select **See all signals**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image33.png)
 
-1. In the search box, enter `CPU`, select the **CPU Utilization** metric from the results, and then select **Apply**.
+3. In the search box, enter `CPU`, select the **CPU Utilization** metric from the results, and then select **Apply**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image34.png)
 
-1. Configure the alert logic with the following values, and then select **Next**:
+4. Configure the alert logic with the following values, and then select **Next**:
 
-    - **Threshold:** Greater than 30 percent
+    - **Threshold:** 30 percent
     - **Aggregation type:** Average
     - **Check every:** 1 minute
     - **Lookback period:** 5 minutes
@@ -291,13 +295,13 @@ In this task, you create an alert that emails the on-call engineer when CPU stay
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image36.png)
 
 
-1. On the **Actions** tab, select **Use action groups** and then select **+Create action group**.
+5. On the **Actions** tab, select **Use action groups** and then select **+Create action group**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image37.png)
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image38.png)
 
-1. On the **Basics** tab, enter the following values and leave the remaining values at their defaults, and then select **Next**:
+6. On the **Basics** tab, enter the following values and leave the remaining values at their defaults, and then select **Next**:
 
     - **Action group name:** `cartwise-oncall`
     - **Display name:** `cartwise`
@@ -305,31 +309,31 @@ In this task, you create an alert that emails the on-call engineer when CPU stay
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image39.png)
 
 
-1. On the **Notifications** tab, you create a notification that sends an email to your own address. In the **Notification type** drop-down list, select **Email/SMS message/Push/Voice**.
+7. On the **Notifications** tab, you create a notification that sends an email to your own address. In the **Notification type** drop-down list, select **Email/SMS message/Push/Voice**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image40.png)
 
-1. In the pane that opens, select **Email**, and then enter the following user name to receive the alert email: +++@lab.CloudPortalCredential(User1).Username+++. Select **OK**.
+8. In the pane that opens, select **Email**, and then enter the following user name to receive the alert email: +++@lab.CloudPortalCredential(User1).Username+++. Select **OK**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image41.png)
 
-1. Enter a username for the notification, and then select **Review+create**.
+9. Enter a username for the notification, and then select **Review+create**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image42.png)
 
-1. Select Create.
+10. Select **Create**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image43.png)
 
-1. Your action group is created.
+11. Your action group is created.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image44.png)
 
-1. Back on the alert rule wizard, select **Next** until you reach the **Details** tab. For **Alert rule name**, enter `cartwise-high-cpu`, and then select **Review + create**.
+12. Back on the alert rule wizard, select **Next** until you reach the **Details** tab. For **Alert rule name**, enter `cartwise-high-cpu`, and then select **Review + create**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image45.png)
 
-1. Select **Create**.
+13. Select **Create**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image46.png)
 
@@ -361,7 +365,7 @@ In this task, you rank the statements that touch order_events by total execution
     LIMIT 5;
     ```
 
-1. Confirm that both workload queries appear near the top of the results, and then record the `mean_ms` value for each.
+2. Confirm that both workload queries appear near the top of the results, and then record the `mean_ms` value for each.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image48.png)
 
@@ -386,16 +390,16 @@ In this task, you use EXPLAIN to see how PostgreSQL runs each query. The plan sh
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image49.png)
 
-1. Review both plans. Each plan shows a **Seq Scan** that reads the whole table. This is the root cause of the slow page. Note the execution time and the buffer counts for each plan.
+2. Review both plans. Each plan shows a **Seq Scan** that reads the whole table. This is the root cause of the slow page. Note the execution time and the buffer counts for each plan.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image50.png)
 
 
 ### Task 3: Add the right indexes
 
-In this task, you create one index for each query pattern. You use `CONCURRENTLY` so that production writes are not blocked while each index builds.
+In this task, you create one index for each query pattern. You use `CONCURRENTLY` so that production writes are not blocked while each index build.
 
-1. Run each of the following statements on its own. `CREATE INDEX CONCURRENTLY` cannot run inside a transaction block, so do not run the statements together as a batch.
+1. Run each of the following statements on its own. CREATE INDEX CONCURRENTLY cannot run inside a transaction block, so do not run the statements together as a batch.
 
     ```sql
     CREATE INDEX CONCURRENTLY idx_events_type_created
@@ -413,7 +417,7 @@ In this task, you create one index for each query pattern. You use `CONCURRENTLY
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image53.png)
 
-1. Run both `EXPLAIN (ANALYZE, BUFFERS)` statements from Task 2 again. You should now see index scans, much lower execution times and lower buffer counts.
+2. Run both EXPLAIN (ANALYZE, BUFFERS) statements from Task 2 again. You should now see index scans, much lower execution times and lower buffer counts.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image54.png)
 
@@ -430,17 +434,17 @@ In this task, you rerun the workload and compare the results with your baseline.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image56.png)
 
-1. In the terminal, run the workload again:
+2. In the terminal, run the workload again:
 
     `python workload.py`
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image57.png)
 
-1. In the query window, run the Task 1 query again.
+3. In the query window, run the Task 1 query again.
 
-    Record the following three numbers, and compare them with your before numbers:
-    - Dashboard query `mean_ms`
-    - Tracking query `mean_ms`
+    Record the following three numbers, and compare them with your previous numbers:
+    - Dashboard query **mean_ms**
+    - Tracking query **mean_ms**
     - Workload milliseconds per iteration
 
     All three numbers should drop noticeably, and the CPU chart in Azure Monitor should fall for the same period. This is the full loop of operational monitoring: **detect** (metric), **locate** (pg_stat_statements), **fix** (index) and **verify** (before and after).
@@ -465,7 +469,7 @@ In this task, you simulate a common application bug: a transaction that updates 
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image59.png)
 
-1. In window **B**, try to update the same row:
+2. In window **B**, try to update the same row:
 
     `UPDATE retail.returns SET refund_amount = refund_amount WHERE return_id = 1;`
 
@@ -476,7 +480,7 @@ In this task, you simulate a common application bug: a transaction that updates 
 
 ### Task 2: Diagnose the blocking session from window C
 
-In this task, you use pg_stat_activity to identify who is waiting and who is causing the wait. This is the first thing an on-call engineer checks when a request seems stuck but the CPU looks normal.
+In this task, you use pg_stat_activity to identify who is waiting and who is causing the wait. This is the first thing an on-call engineer checks when a request seems stuck, but the CPU looks normal.
 
 1. In window **C**, run the following query:
 
@@ -495,13 +499,13 @@ In this task, you use pg_stat_activity to identify who is waiting and who is cau
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image61.png)
 
-1. Review the result. It shows the session from window B, a wait event type of `Lock`, and the process ID of the session that is blocking it. Copy the process ID from the `blocked_by` column.
+2. Review the result. It shows the session from window B, a wait event type of Lock, and the process ID of the session that is blocking it. Copy the process ID from the **blocked_by** column.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image62.png)
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image63.png)
 
-1. Inspect the blocker by running the following query. Replace `<blocking-pid>` with the process ID that you copied:
+3. Open a new query window and run the following query to inspect the blocker by running the following query. Replace **<blocking-pid>** with the process ID that you copied:
 
     ```sql
     SELECT pid, state, xact_start, now() - xact_start AS open_for, left(query, 60) AS last_query
@@ -524,7 +528,7 @@ In this task, you end the blocking session so that the waiting request can compl
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image65.png)
 
-1. Switch to window **B** and confirm that the update has now completed.
+2. Switch to window **B** and confirm that the update has now completed.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image66.png)
 
@@ -537,7 +541,7 @@ Healthy operations include knowing what is in memory and keeping tables tidy. In
 
 In this task, you see which tables and indexes occupy shared memory. This helps you tell whether a slow query is slow because its data is not cached.
 
-1. Run the following query:
+1. Open a new query window and run the following query:
 
     ```sql
     SELECT c.relname,
@@ -553,7 +557,7 @@ In this task, you see which tables and indexes occupy shared memory. This helps 
     LIMIT 5;
     ```
 
-1. Review the results. The **order_events** table and its new indexes should dominate, because your workload keeps them hot.
+2. Review the results. The **order_events** table and its new indexes should dominate, because your workload keeps them hot.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image67.png)
 
@@ -576,7 +580,7 @@ In this task, you update many rows to leave dead row versions behind, and then m
     WHERE relid = 'retail.order_events'::regclass;
     ```
 
-1. In the output, review the **dead_tuple_percent** and **approx_free_percent** columns.
+2. In the output, review the **dead_tuple_percent** and **approx_free_percent** columns.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image68.png)
 
@@ -599,7 +603,7 @@ In this task, you run a manual vacuum and measure the table again. This confirms
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image70.png)
 
-1. Compare the results with Task 2. Dead tuples drop to near zero. Free space remains inside the table for reuse. Returning that space to the operating system requires a table rewrite, which is what pg_repack is for in production.
+2. Compare the results with Task 2. Dead tuples drop to near zero. Free space remains inside the table for reuse. Returning that space to the operating system requires a table rewrite, which is what pg_repack is for in production.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%208/media/image71.png)
 
